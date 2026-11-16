@@ -10,6 +10,7 @@ import {
 } from "../../lib/microcms";
 import { formatDotDate } from "../../utils/date";
 import { blogPostPath, canonicalUrl } from "../../utils/url";
+import { buildMetaDescription } from "../../utils/meta-description";
 
 // 記事データの取得（microCMS から公開済み記事を全件取得、publishedAt 降順）
 export async function getStaticPaths() {
@@ -85,7 +86,7 @@ const toAbsoluteUrl = (url: string) => new URL(url, Astro.site).href;
 
 <Layout
   title={`${post.title} | TND - 東京理科大学プログラミングサークル`}
-  description={post.description}
+  description={buildMetaDescription(post.description, post.body)}
   image={getImageUrl(post)}
   canonicalURL={canonicalURL}
   keywords={
