@@ -68,7 +68,7 @@ tus-tnd.com のページが Google にインデックスされない状態を直
 - [ ] `sitemap` の URL がすべてスラッシュありである
 
 ## 決定事項（2026-11-16、人間）
-- D1：ブランチは develop から `fix/trailing-slash` を切る。外部サイトの記事（spec 008、`feature/blog-external-posts`）とは分ける。あとからマージするほうで、記事カードの URL を1行合わせる
+- D1：ブランチは develop から `fix/trailing-slash` を切る。外部サイトの記事（spec 008、`feature/blog-external-posts`）とは分ける。spec 008 を先に develop へマージし、このブランチを後からマージする（2026-11-16 追記）。008 のマージ後、このブランチに develop を取り込み、`src/utils/post-card.ts` のサイト内の記事の URL を `blogPostPath()` に合わせる
 - D2：旧 URL の転送は Astro の `redirects` で行う。GitHub Pages では HTTP 301 を返せないため、転送用の HTML（即時の meta refresh ＋ canonical ＋ `noindex`。Astro の決まった雛形）で代える。Google は即時の meta refresh を恒久的なリダイレクトとして扱う
 - D3：meta description は「記事の説明 ＋ 本文の冒頭」で補う。説明が 80 字未満のときだけ、120 字以内で足す。書いた人の説明を先頭に残すため
 
