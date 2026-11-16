@@ -6,7 +6,7 @@
 - [x] 2. `astro.config.mjs` に `trailingSlash: "always"` を足し、確認用ページ（`/dev/*`）のリンクと README の `/dev`・プレビューの URL をスラッシュありにする
 - [x] 3. `src/utils/url.ts` を作り、canonical・`og:url`・共有用の URL・`BlogPosting` の `@id` をスラッシュありにする（`Layout`・記事ページ・下書きプレビュー）
 - [x] 4. サイト内リンク（ヘッダー・スマホのメニュー・404・トップ・ブログ一覧・記事ページ・よくある質問・about）をスラッシュありにする
-- [ ] 5. 旧 URL（`TND&WILL`）からの転送を `redirects` に足す
+- [x] 5. 旧 URL（`TND&WILL`）からの転送を `redirects` に足す
 - [ ] 6. `src/utils/meta-description.ts` を作り、記事の meta description を本文の冒頭で補う
 - [ ] 検証: `pnpm run build` がエラー0
 - [ ] 検証: `dist` の canonical・`og:url`・`a[href]`・共有用の URL・JSON-LD に、スラッシュなしのサイト内 URL が残っていないこと（スクリプト）
