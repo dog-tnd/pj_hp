@@ -9,6 +9,7 @@ import {
   type BlogPost,
 } from "../../lib/microcms";
 import { formatDotDate } from "../../utils/date";
+import { blogPostPath, canonicalUrl } from "../../utils/url";
 
 // 記事データの取得（microCMS から公開済み記事を全件取得、publishedAt 降順）
 export async function getStaticPaths() {
@@ -75,7 +76,7 @@ interface Props {
 const { post, prevPost, nextPost, relatedPosts } = Astro.props as Props;
 
 // 現在のURLを取得（canonical / 構造化データ用）
-const canonicalURL = new URL(`/blog/${post.id}`, Astro.site);
+const canonicalURL = canonicalUrl(blogPostPath(post.id), Astro.site);
 
 // 構造化データの画像は絶対URLである必要がある。
 // microCMS の画像は既に絶対URL、フォールバック画像は相対パスなのでここで揃える
@@ -86,7 +87,7 @@ const toAbsoluteUrl = (url: string) => new URL(url, Astro.site).href;
   title={`${post.title} | TND - 東京理科大学プログラミングサークル`}
   description={post.description}
   image={getImageUrl(post)}
-  canonicalURL={canonicalURL.href}
+  canonicalURL={canonicalURL}
   keywords={
     post.tags
       ? [
@@ -127,7 +128,7 @@ const toAbsoluteUrl = (url: string) => new URL(url, Astro.site).href;
       dateModified: new Date(post.updatedAt).toISOString(),
       mainEntityOfPage: {
         "@type": "WebPage",
-        "@id": canonicalURL.href,
+        "@id": canonicalURL,
       },
       // 本文等に "</script>" が含まれても script タグを脱出できないよう < をエスケープ
     }).replace(/</g, "\\u003c")}
