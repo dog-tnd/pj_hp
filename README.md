@@ -126,6 +126,15 @@ Tailwind CSS 4 を Vite プラグイン（`@tailwindcss/vite`、`astro.config.mj
 - 対応ブラウザは Safari 16.4・Chrome 111・Firefox 128 以降です（Tailwind CSS 4 の対応範囲）
 - CSS の圧縮は `astro.config.mjs` で esbuild にしています。Vite 8 の既定（Lightning CSS）だと、ヘッダーの `animation` と `animation-timeline` が一つにまとめられ、スクロール連動が効かなくなるためです
 
+## URL の決まり（末尾スラッシュ）
+
+サイト内の URL は、すべて末尾スラッシュありにそろえます（`/about/`、`/blog/<記事ID>/`）。本番（GitHub Pages）はスラッシュありの URL が 200 で、スラッシュなしはリダイレクトされるためです（spec 009）。
+
+- `astro.config.mjs` で `trailingSlash: "always"` にしています。dev サーバーでは、スラッシュなしの URL は 404 になります
+- リンクの `href` は `/about/` のようにスラッシュありで書きます。記事の URL は `src/utils/url.ts` の `blogPostPath()` で作ります
+- canonical・`og:url` は `Layout` がスラッシュありにして出します
+- 記事の ID を変えたときは、旧 URL からの転送を `astro.config.mjs` の `redirects` に足します（GitHub Pages は 301 を返せないので、転送用の HTML が出力されます）
+
 ## ビルド・型チェック
 
 ```bash
