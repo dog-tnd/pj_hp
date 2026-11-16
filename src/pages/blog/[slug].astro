@@ -20,7 +20,7 @@ export async function getStaticPaths() {
     const prevPost =
       index < posts.length - 1
         ? {
-            url: `/blog/${posts[index + 1].id}`,
+            url: blogPostPath(posts[index + 1].id),
             title: posts[index + 1].title,
           }
         : undefined;
@@ -28,7 +28,7 @@ export async function getStaticPaths() {
     const nextPost =
       index > 0
         ? {
-            url: `/blog/${posts[index - 1].id}`,
+            url: blogPostPath(posts[index - 1].id),
             title: posts[index - 1].title,
           }
         : undefined;
@@ -46,7 +46,7 @@ export async function getStaticPaths() {
       })
       .slice(0, 3)
       .map((p) => ({
-        url: `/blog/${p.id}`,
+        url: blogPostPath(p.id),
         title: p.title,
         description: p.description,
         image: getImageUrl(p),

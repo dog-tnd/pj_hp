@@ -20,10 +20,10 @@ export type CommandResult = {
 
 // リンクの href はこの表からだけ取る（入力から作らない）
 const PAGES: Record<string, TermLink> = {
-  about: { href: "/about", label: "私たちについて" },
-  blog: { href: "/blog", label: "テックブログ" },
-  faq: { href: "/faq", label: "よくある質問" },
-  contact: { href: "/contact", label: "お問い合わせ" },
+  about: { href: "/about/", label: "私たちについて" },
+  blog: { href: "/blog/", label: "テックブログ" },
+  faq: { href: "/faq/", label: "よくある質問" },
+  contact: { href: "/contact/", label: "お問い合わせ" },
 };
 
 const TOP = "/";

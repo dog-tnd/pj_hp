@@ -2,6 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import { getAllPosts, getImageUrl, type BlogPost } from "../lib/microcms";
 import { formatDotDate } from "../utils/date";
+import { blogPostPath } from "../utils/url";
 
 // ブログ記事の取得（microCMS から公開済み記事を全件取得、publishedAt 降順）
 const sortedPosts = await getAllPosts();
@@ -52,7 +53,7 @@ const activities = [
   },
 ];
 
-const postUrl = (post: BlogPost) => `/blog/${post.id}`;
+const postUrl = (post: BlogPost) => blogPostPath(post.id);
 ---
 
 <Layout
@@ -281,7 +282,7 @@ const postUrl = (post: BlogPost) => `/blog/${post.id}`;
             </h2>
           </div>
           <a
-            href="/blog"
+            href="/blog/"
             class="hidden h-11 items-center gap-2 rounded-[10px] border border-blue-500 bg-white px-[18px] text-sm font-bold text-blue-700 transition-colors hover:bg-blue-50 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 md:inline-flex"
           >
             テックブログを見る
@@ -371,7 +372,7 @@ const postUrl = (post: BlogPost) => `/blog/${post.id}`;
         )}
 
         <a
-          href="/blog"
+          href="/blog/"
           class="mt-3 flex h-12 items-center justify-center gap-2 rounded-[10px] border border-blue-500 bg-white text-sm font-bold text-blue-700 transition-colors hover:bg-blue-50 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 md:hidden"
         >
           テックブログを見る
