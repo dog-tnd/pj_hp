@@ -122,21 +122,21 @@ const withNeighbors = caseName === "many" || !(caseName in cases);
 const relatedPosts = withNeighbors
   ? [
       {
-        url: "/dev/blog-article?case=edge",
+        url: "/dev/blog-article/?case=edge",
         title: "関連記事のサンプル 1",
         description: "関連記事カードの表示確認",
         image: "/blog/2025-12/LTkai.jpg",
         date: "2025.12.19",
       },
       {
-        url: "/dev/blog-article?case=one",
+        url: "/dev/blog-article/?case=one",
         title: "関連記事のサンプル 2",
         description: "関連記事カードの表示確認",
         image: "/blog/2025-10-05/thumbnail.jpg",
         date: "2025.10.05",
       },
       {
-        url: "/dev/blog-article?case=none",
+        url: "/dev/blog-article/?case=none",
         title: "関連記事のサンプル 3",
         description: "関連記事カードの表示確認",
         image: "/blog/2025-09/thumbnail.png",
@@ -152,7 +152,7 @@ const relatedPosts = withNeighbors
     {Object.entries(cases).map(([name, { label }]) => (
       <a
         class="ml-3 underline"
-        href={`/dev/blog-article?case=${name}`}
+        href={`/dev/blog-article/?case=${name}`}
         aria-current={name === caseName ? "page" : undefined}
       >
         {label}
@@ -164,7 +164,7 @@ const relatedPosts = withNeighbors
     post={post}
     prevPost={
       withNeighbors
-        ? { url: "/dev/blog-article?case=edge", title: "前の記事のサンプル" }
+        ? { url: "/dev/blog-article/?case=edge", title: "前の記事のサンプル" }
         : undefined
     }
     nextPost={undefined}

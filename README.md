@@ -58,25 +58,25 @@ pnpm dev
 
 ### 開発用テストページ（dev 限定）
 
-`http://localhost:4321/dev` に、確認用ページの一覧があります。
+`http://localhost:4321/dev/` に、確認用ページの一覧があります。
 
 - **本番ビルド（GitHub Pages）にも Vercel にも含まれません**（dev のときだけルートが注入されます）
-- 例: `/dev/code-sample` … 記事本文の描画（コードブロックのハイライト、インラインコード）を固定データで確認できます
-- 例: `/dev/faq` … よくある質問ページを固定データで確認できます
+- 例: `/dev/code-sample/` … 記事本文の描画（コードブロックのハイライト、インラインコード）を固定データで確認できます
+- 例: `/dev/faq/` … よくある質問ページを固定データで確認できます
 - microCMS を呼ばないページであれば **`.env` 無しでも動作**します
 
 新しい確認用ページを追加したいときは、`src/dev-pages/` に `.astro` を置くだけです。
-ファイル名がそのまま URL になります（`src/dev-pages/foo.astro` → `/dev/foo`）。一覧にも自動で並びます。
+ファイル名がそのまま URL になります（`src/dev-pages/foo.astro` → `/dev/foo/`）。一覧にも自動で並びます。
 
 #### OG 画像（`public/og.png`）を作り直す
 
-SNS で共有したときの画像（1200×630）は、`/dev/og-image`（`src/dev-pages/og-image.astro`）を撮って作ります。
+SNS で共有したときの画像（1200×630）は、`/dev/og-image/`（`src/dev-pages/og-image.astro`）を撮って作ります。
 
 1. `pnpm dev` を起動する（確認用ページのルートは起動したときに作られるので、ページを足したあとは起動し直す）
 2. リポジトリのルートで、Chrome のヘッドレスで撮る
 
    ```bash
-   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --hide-scrollbars --window-size=1200,630 --virtual-time-budget=5000 --screenshot=public/og.png http://localhost:4321/dev/og-image
+   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --hide-scrollbars --window-size=1200,630 --virtual-time-budget=5000 --screenshot=public/og.png http://localhost:4321/dev/og-image/
    ```
 
 3. 寸法が 1200×630 か確かめる：`sips -g pixelWidth -g pixelHeight public/og.png`
@@ -88,7 +88,7 @@ SNS で共有したときの画像（1200×630）は、`/dev/og-image`（`src/de
 microCMS の下書きを本番と同じ見た目で確認するページです。
 
 ```
-/blog/preview?contentId=<記事ID>&draftKey=<下書きキー>
+/blog/preview/?contentId=<記事ID>&draftKey=<下書きキー>
 ```
 
 ローカル（dev）と Vercel でのみ有効で、本番（GitHub Pages）では 404 になります。

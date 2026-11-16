@@ -3,7 +3,7 @@
 <!-- 1タスク ≒ 1コミット。各タスクの後に pnpm build が通る順番にしてある -->
 
 - [x] 1. spec（requirements / design / tasks）を追加
-- [ ] 2. `astro.config.mjs` に `trailingSlash: "always"` を足し、確認用ページ（`/dev/*`）のリンクと README の `/dev`・プレビューの URL をスラッシュありにする
+- [x] 2. `astro.config.mjs` に `trailingSlash: "always"` を足し、確認用ページ（`/dev/*`）のリンクと README の `/dev`・プレビューの URL をスラッシュありにする
 - [ ] 3. `src/utils/url.ts` を作り、canonical・`og:url`・共有用の URL・`BlogPosting` の `@id` をスラッシュありにする（`Layout`・記事ページ・下書きプレビュー）
 - [ ] 4. サイト内リンク（ヘッダー・スマホのメニュー・404・トップ・ブログ一覧・記事ページ・よくある質問・about）をスラッシュありにする
 - [ ] 5. 旧 URL（`TND&WILL`）からの転送を `redirects` に足す

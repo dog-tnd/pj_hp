@@ -82,6 +82,9 @@ export default defineConfig({
     },
   },
   site: "https://tus-tnd.com/",
+  // 本番（GitHub Pages）はスラッシュありの URL が 200 で、スラッシュなしはリダイレクトされる。
+  // canonical・リンクもスラッシュありにそろえる（spec 009）
+  trailingSlash: "always",
   base: "",
   adapter: ssrPreview ? vercel() : undefined,
 });
