@@ -9,7 +9,7 @@
 - [x] 5. 旧 URL（`TND&WILL`）からの転送を `redirects` に足す
 - [x] 6. `src/utils/meta-description.ts` を作り、記事の meta description を本文の冒頭で補う
 - [x] 7. README に URL の決まり（末尾スラッシュ）を足す
-- [ ] 8. spec 008（`feature/blog-external-posts`）が develop に入ったら、develop を取り込み、`src/utils/post-card.ts` のサイト内の記事の URL を `blogPostPath()` に合わせる。取り込んだ後に、ビルドと `dist` の検証をやり直す
+- [x] 8. spec 008（`feature/blog-external-posts`）が develop に入ったら、develop を取り込み、`src/utils/post-card.ts` のサイト内の記事の URL を `blogPostPath()` に合わせる。取り込んだ後に、ビルドと `dist` の検証をやり直す
 - [x] 検証: `pnpm run build` がエラー0
 - [x] 検証: `dist` の canonical・`og:url`・`a[href]`・共有用の URL・JSON-LD に、スラッシュなしのサイト内 URL が残っていないこと（スクリプト）
 - [x] 検証: 転送用のページがあり、サイトマップに載っていないこと。サイトマップの URL がすべてスラッシュありであること
