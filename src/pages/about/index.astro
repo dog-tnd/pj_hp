@@ -124,7 +124,7 @@ const posts = (await getAllPosts()).slice(0, 3);
       aria-labelledby="about-title"
     >
       <div>
-        <p class="text-[11px] font-medium leading-relaxed tracking-[0.2em] text-gray-500 lg:text-sm lg:leading-5 lg:tracking-[0.22em]">
+        <p class="text-xs font-medium leading-relaxed tracking-[0.2em] text-gray-500 lg:text-sm lg:leading-5 lg:tracking-[0.22em]">
           TOKYO UNIVERSITY OF SCIENCE /
           <span class="whitespace-nowrap">NODA CAMPUS</span>
         </p>
@@ -159,7 +159,7 @@ const posts = (await getAllPosts()).slice(0, 3);
             decoding="async"
           />
         ) : (
-          <span class="text-xs text-gray-500">メンバーの活動写真</span>
+          <span class="text-[13px] text-gray-500">メンバーの活動写真</span>
         )}
       </div>
     </section>
@@ -185,20 +185,20 @@ const posts = (await getAllPosts()).slice(0, 3);
           </h2>
         </div>
         <div>
-          <p class="mt-5 mb-6 max-w-[750px] text-[13px] leading-[2] text-gray-600 lg:mt-0 md:mb-7 md:text-base md:leading-[1.95]">
+          <p class="mt-5 mb-6 max-w-[750px] text-[15px] leading-[2] text-gray-600 lg:mt-0 md:mb-7 md:text-base md:leading-[1.95]">
             ハッカソン・外部コンテスト・ソーシャルイベントの3つを軸に活動しています。普段のやりとりはDiscordで行っています。
           </p>
           <div class="grid gap-3.5 md:gap-4">
             {activities.map((activity) => (
               <article class="flex min-h-0 flex-col-reverse items-stretch gap-3 rounded-[14px] border border-gray-200 bg-white px-4.5 pt-5 pb-5.5 md:grid md:min-h-[190px] md:grid-cols-[minmax(0,1fr)_155px] md:items-center md:gap-7 md:py-6 md:px-7 lg:grid-cols-[minmax(0,1fr)_200px]">
                 <div>
-                  <span class="text-[11px] font-bold tracking-[0.19em] text-gray-500 md:text-xs">
+                  <span class="text-xs font-bold tracking-[0.19em] text-gray-500">
                     {activity.number} · {activity.en}
                   </span>
-                  <h3 class="mt-2 mb-1.5 text-[17px] font-bold md:mt-2.5 md:mb-2 md:text-xl">
+                  <h3 class="mt-2 mb-1.5 text-[17px] font-bold md:mt-2.5 md:mb-2 md:text-xl md:leading-7">
                     {activity.title}
                   </h3>
-                  <p class="max-w-[610px] text-[13px] leading-[1.9] text-gray-600 md:text-sm">
+                  <p class="max-w-[610px] text-[15px] leading-[1.9] text-gray-600">
                     {activity.description}
                   </p>
                 </div>
@@ -214,7 +214,7 @@ const posts = (await getAllPosts()).slice(0, 3);
                       decoding="async"
                     />
                   ) : (
-                    <span class="text-xs text-gray-500">活動の写真</span>
+                    <span class="text-[13px] text-gray-500">活動の写真</span>
                   )}
                 </div>
               </article>
@@ -245,7 +245,7 @@ const posts = (await getAllPosts()).slice(0, 3);
               普段の様子
             </h2>
           </div>
-          <p class="mt-5 max-w-[750px] text-[13px] leading-[2] text-gray-600 lg:mt-0 md:text-base md:leading-[1.95]">
+          <p class="mt-5 max-w-[750px] text-[15px] leading-[2] text-gray-600 lg:mt-0 md:text-base md:leading-[1.95]">
             普段のコミュニケーションはDiscordで取っています。わからないことの相談も、つくったものの共有も、イベントの告知も、ここに集まります。
           </p>
         </div>
@@ -279,15 +279,15 @@ const posts = (await getAllPosts()).slice(0, 3);
                 stroke="none"
               />
             </svg>
-            <span class="hidden text-[11px] font-bold tracking-[0.19em] text-white md:inline">
+            <span class="hidden text-xs font-bold tracking-[0.19em] text-white md:inline">
               ON DISCORD
             </span>
-            <h3 class="mb-4 pl-8 text-base leading-[1.6] font-bold md:mt-3 md:mb-5 md:pl-0 md:text-xl">
+            <h3 class="mb-4 pl-8 text-base leading-[1.6] font-bold md:mt-3 md:mb-5 md:pl-0 md:text-xl md:leading-[1.6]">
               Discordで
               <br class="hidden md:inline" />
               つながっています
             </h3>
-            <ul class="grid grid-cols-2 gap-2 text-xs md:grid-cols-1 md:gap-3 md:text-[13px]">
+            <ul class="grid grid-cols-2 gap-2 text-[13px] leading-[1.5] md:grid-cols-1 md:gap-3">
               <li class="before:mr-2.5 before:content-['#'] before:opacity-85">
                 質問・相談
               </li>
@@ -301,7 +301,7 @@ const posts = (await getAllPosts()).slice(0, 3);
                 雑談
               </li>
             </ul>
-            <p class="mt-4 border-t border-white/45 pt-4.5 text-[11px] leading-[1.6] md:mt-auto md:text-xs">
+            <p class="mt-4 border-t border-white/45 pt-4.5 text-[13px] leading-[1.6] md:mt-auto">
               参加は「入会申し込み」のボタンから
             </p>
           </div>
@@ -315,7 +315,7 @@ const posts = (await getAllPosts()).slice(0, 3);
                 decoding="async"
               />
             ) : null}
-            <span class="absolute bottom-[10px] left-[10px] rounded-full bg-gray-600 px-3 py-1 text-[10px] leading-[1.3] text-white md:bottom-[14px] md:left-[14px] md:text-xs">
+            <span class="absolute bottom-[10px] left-[10px] rounded-full bg-gray-600 px-3 py-1 text-[13px] leading-[1.3] text-white md:bottom-[14px] md:left-[14px]">
               写真：ハッカソンの発表
             </span>
           </div>
@@ -329,7 +329,7 @@ const posts = (await getAllPosts()).slice(0, 3);
                 decoding="async"
               />
             ) : null}
-            <span class="absolute bottom-[10px] left-[10px] rounded-full bg-gray-600 px-3 py-1 text-[10px] leading-[1.3] text-white md:bottom-[14px] md:left-[14px] md:text-xs">
+            <span class="absolute bottom-[10px] left-[10px] rounded-full bg-gray-600 px-3 py-1 text-[13px] leading-[1.3] text-white md:bottom-[14px] md:left-[14px]">
               写真：作業の様子
             </span>
           </div>
@@ -343,7 +343,7 @@ const posts = (await getAllPosts()).slice(0, 3);
                 decoding="async"
               />
             ) : null}
-            <span class="absolute bottom-[10px] left-[10px] rounded-full bg-gray-600 px-3 py-1 text-[10px] leading-[1.3] text-white md:bottom-[14px] md:left-[14px] md:text-xs">
+            <span class="absolute bottom-[10px] left-[10px] rounded-full bg-gray-600 px-3 py-1 text-[13px] leading-[1.3] text-white md:bottom-[14px] md:left-[14px]">
               写真：結果発表
             </span>
           </div>
@@ -372,21 +372,21 @@ const posts = (await getAllPosts()).slice(0, 3);
           </h2>
         </div>
         <div>
-          <p class="mt-5 mb-6 max-w-[750px] text-[13px] leading-[2] text-gray-600 lg:mt-0 md:mb-7 md:text-base md:leading-[1.95]">
+          <p class="mt-5 mb-6 max-w-[750px] text-[15px] leading-[2] text-gray-600 lg:mt-0 md:mb-7 md:text-base md:leading-[1.95]">
             2つのチームに分かれて活動します。掛け持ちも、途中で移ることもできます。
           </p>
           <div class="grid gap-3.5 md:grid-cols-2 md:gap-5">
             {teams.map((team) => (
               <article class="min-h-0 rounded-[14px] border border-gray-200 bg-white p-5 md:min-h-[242px] md:p-5.5 lg:p-7">
-                <span class="text-[11px] font-bold tracking-[0.19em] text-gray-500 md:text-xs">
+                <span class="text-xs font-bold tracking-[0.19em] text-gray-500">
                   {team.en}
                 </span>
-                <h3 class="mt-2 mb-4 text-[17px] font-bold md:mt-3 md:mb-5 md:text-xl">
+                <h3 class="mt-2 mb-4 text-[17px] font-bold md:mt-3 md:mb-5 md:text-xl md:leading-7">
                   {team.title}
                 </h3>
                 <ul class="flex flex-wrap gap-1.5 md:gap-2">
                   {team.tags.map((tag) => (
-                    <li class="rounded-full border border-blue-200 bg-blue-50 px-2 py-1 text-[11px] leading-[1.4] font-medium text-blue-600 md:px-3 md:py-1 md:text-xs">
+                    <li class="rounded-full border border-blue-200 bg-blue-50 px-2 py-1 text-[13px] leading-[1.4] font-medium text-blue-600 md:px-3">
                       {tag}
                     </li>
                   ))}
@@ -431,10 +431,10 @@ const posts = (await getAllPosts()).slice(0, 3);
                 />
               )}
             </div>
-            <blockquote class="col-span-2 row-start-1 text-sm leading-[2] font-bold md:col-span-1 md:col-start-2 md:mb-6 md:text-lg">
+            <blockquote class="col-span-2 row-start-1 text-[15px] leading-loose font-bold md:col-span-1 md:col-start-2 md:mb-6 md:text-lg md:leading-loose">
               「授業では触れない部分を、先輩に聞きながら進められました。半年でひとつサイトを公開できたのが自信になっています。」
             </blockquote>
-            <figcaption class="col-start-2 row-start-2 flex flex-col self-center gap-0.5 text-[11px] md:self-auto md:text-[13px]">
+            <figcaption class="col-start-2 row-start-2 flex flex-col self-center gap-0.5 text-[13px] leading-[1.5] md:self-auto">
               <strong class="text-[13px] md:text-[15px]">Aさん</strong>
               <span>2年・ウェブ開発チーム</span>
             </figcaption>
@@ -451,10 +451,10 @@ const posts = (await getAllPosts()).slice(0, 3);
                 />
               )}
             </div>
-            <blockquote class="col-span-2 row-start-1 text-sm leading-[2] font-bold md:col-span-1 md:col-start-2 md:mb-6 md:text-lg">
+            <blockquote class="col-span-2 row-start-1 text-[15px] leading-loose font-bold md:col-span-1 md:col-start-2 md:mb-6 md:text-lg md:leading-loose">
               「内部ハッカソンで初めてチーム開発をしました。役割を分けて動かす難しさは、ひとりでは経験できませんでした。」
             </blockquote>
-            <figcaption class="col-start-2 row-start-2 flex flex-col self-center gap-0.5 text-[11px] md:self-auto md:text-[13px]">
+            <figcaption class="col-start-2 row-start-2 flex flex-col self-center gap-0.5 text-[13px] leading-[1.5] md:self-auto">
               <strong class="text-[13px] md:text-[15px]">Bさん</strong>
               <span>3年・データサイエンスチーム</span>
             </figcaption>
@@ -526,7 +526,7 @@ const posts = (await getAllPosts()).slice(0, 3);
                   decoding="async"
                 />
                 {index === 0 && (
-                  <span class="absolute top-4 left-4 z-10 rounded-full bg-blue-600 px-3.5 py-1 text-[11px] font-bold tracking-[0.15em] text-white">
+                  <span class="absolute top-4 left-4 z-10 rounded-full bg-blue-600 px-3.5 py-1 text-xs font-bold tracking-[0.15em] text-white">
                     NEW
                   </span>
                 )}
@@ -537,12 +537,7 @@ const posts = (await getAllPosts()).slice(0, 3);
                   index === 0 ? "md:py-6 md:px-7" : "md:p-5",
                 ]}
               >
-                <div
-                  class:list={[
-                    "flex flex-wrap items-center gap-2.5 text-[11px] text-gray-500",
-                    index > 0 && "max-md:text-xs",
-                  ]}
-                >
+                <div class="flex flex-wrap items-center gap-2.5 text-[13px] leading-[1.5] text-gray-500">
                   {post.tags?.[0] && (
                     <span class="rounded-full bg-blue-50 px-2.5 py-1 font-bold text-blue-600">
                       #{post.tags[0].name}
@@ -554,7 +549,7 @@ const posts = (await getAllPosts()).slice(0, 3);
                 </div>
                 <h3
                   class:list={[
-                    "mt-3 mb-2 leading-[1.55] font-bold",
+                    "mt-3 mb-2 leading-[1.55] font-bold wrap-anywhere",
                     index === 0
                       ? "text-lg md:text-2xl md:leading-[1.5]"
                       : "text-[15px] md:text-[17px] md:leading-[1.5]",
@@ -568,16 +563,11 @@ const posts = (await getAllPosts()).slice(0, 3);
                   </a>
                 </h3>
                 {index === 0 && (
-                  <p class="mb-3 text-xs leading-[1.9] text-gray-600 md:mb-5 md:text-sm">
+                  <p class="mb-3 text-[15px] leading-[1.9] wrap-anywhere text-gray-600 md:mb-5">
                     {post.description}
                   </p>
                 )}
-                <div
-                  class:list={[
-                    "mt-auto flex items-center gap-2 text-[11px] leading-[1.5] text-gray-500",
-                    index > 0 && "max-md:text-xs",
-                  ]}
-                >
+                <div class="mt-auto flex items-center gap-2 text-[13px] leading-[1.5] text-gray-500">
                   <img
                     src={getAuthorImageUrl(post)}
                     class="h-7 w-7 shrink-0 rounded-full object-cover"
@@ -628,7 +618,7 @@ const posts = (await getAllPosts()).slice(0, 3);
           </a>
         </div>
       ) : (
-        <p class="text-gray-600">
+        <p class="text-[15px] leading-[1.9] text-gray-600">
           記事は準備中です。<a href="/blog">テックブログを見る</a>
         </p>
       )}
@@ -655,7 +645,7 @@ const posts = (await getAllPosts()).slice(0, 3);
           </h2>
         </div>
         <div>
-          <p class="mt-5 mb-6 max-w-[750px] text-[13px] leading-[2] text-gray-600 lg:mt-0 md:mb-7 md:text-base md:leading-[1.95]">
+          <p class="mt-5 mb-6 max-w-[750px] text-[15px] leading-[2] text-gray-600 lg:mt-0 md:mb-7 md:text-base md:leading-[1.95]">
             メンバーは通年で募集しています。学年や経験は問いません。
           </p>
           <ol class="my-7 flex flex-col border-l-2 border-gray-200 md:mt-9 md:mb-10 md:grid md:grid-cols-3 md:gap-7 md:border-0">
@@ -665,13 +655,13 @@ const posts = (await getAllPosts()).slice(0, 3);
                   class="absolute top-0.5 -left-2 h-[13px] w-[13px] rounded-full bg-blue-500 md:-top-[7px] md:left-0"
                   aria-hidden="true"
                 ></span>
-                <span class="text-[11px] font-bold tracking-[0.19em] text-gray-500 md:text-xs">
+                <span class="text-xs font-bold tracking-[0.19em] text-gray-500">
                   STEP {step.number}
                 </span>
-                <h3 class="mt-2.5 mb-2 text-base font-bold md:text-lg">
+                <h3 class="mt-2.5 mb-2 text-base font-bold md:text-lg md:leading-7">
                   {step.title}
                 </h3>
-                <p class="text-xs leading-[1.9] text-gray-600 md:text-[13px]">
+                <p class="text-[13px] leading-[1.9] text-gray-600">
                   {step.description}
                 </p>
               </li>
@@ -679,16 +669,19 @@ const posts = (await getAllPosts()).slice(0, 3);
           </ol>
           <div class="grid gap-3.5 rounded-[14px] border border-gray-200 bg-white p-5 md:flex md:min-h-[104px] md:flex-wrap md:items-center md:gap-x-7 md:gap-y-4 md:py-5.5 md:px-8 lg:gap-10">
             <div>
-              <small class="text-[11px] text-gray-500">会費</small>
-              <p class="mt-1 text-xs md:whitespace-nowrap">
-                <strong class="text-lg md:text-xl">半期 2,000円</strong>
-                <span class="text-[11px] text-gray-500">（年 4,000円）</span>
+              <small class="text-[13px] text-gray-500">会費</small>
+              <p class="mt-1 text-[13px] md:whitespace-nowrap">
+                <strong class="text-lg md:text-xl md:leading-7">
+                  半期 2,000円
+                </strong>
+                <span class="text-gray-500">（年 4,000円）</span>
               </p>
             </div>
             <div>
-              <small class="text-[11px] text-gray-500">経験</small>
-              <p class="mt-1 text-xs md:whitespace-nowrap">
-                メンバーの <strong class="text-lg md:text-xl">9割</strong>{" "}
+              <small class="text-[13px] text-gray-500">経験</small>
+              <p class="mt-1 text-[13px] md:whitespace-nowrap">
+                メンバーの{" "}
+                <strong class="text-lg md:text-xl md:leading-7">9割</strong>{" "}
                 が大学からのスタート
               </p>
             </div>
@@ -727,7 +720,7 @@ const posts = (await getAllPosts()).slice(0, 3);
         </div>
         <div class="mt-5 flex min-h-0 flex-col-reverse items-stretch gap-3.5 rounded-[14px] border border-gray-200 bg-white p-5 lg:mt-0 custom-md:grid custom-md:min-h-[230px] custom-md:grid-cols-[minmax(0,1fr)_270px] custom-md:items-center custom-md:gap-8 md:py-8 md:px-8">
           <div>
-            <p class="mb-4 max-w-[610px] text-xs leading-[1.95] text-gray-600 md:mb-5 md:text-sm">
+            <p class="mb-4 max-w-[610px] text-[15px] leading-[1.95] text-gray-600 md:mb-5">
               協賛、イベントの共催、勉強会での登壇などのご相談を受け付けています。ウェブ開発とデータサイエンスの2つのチームに、約20名が所属しています。
             </p>
             <a
@@ -747,7 +740,9 @@ const posts = (await getAllPosts()).slice(0, 3);
                 decoding="async"
               />
             ) : (
-              <span class="text-xs text-gray-500">企業の方との活動写真</span>
+              <span class="text-[13px] text-gray-500">
+                企業の方との活動写真
+              </span>
             )}
           </div>
         </div>
