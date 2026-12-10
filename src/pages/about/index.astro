@@ -16,7 +16,11 @@ const aboutPhotos = {
     externalHackathon: "/about/activityhackathonout.jpg",
     social: "/about/activitysocial.jpg",
   },
-  community: { presentation: "", work: "/about/MTG.png", social: "" },
+  community: {
+    presentation: "/about/hackathon_presentation.webp",
+    work: "/about/MTG.png",
+    result: "/about/hackathon_result.webp",
+  },
   voices: { web: "/about/memberA.png", data: "/about/memberB.png" },
   companies: "/about/partners.jpg",
 };
@@ -330,17 +334,17 @@ const posts = (await getAllPosts()).slice(0, 3);
             </span>
           </div>
           <div class="relative min-h-0 overflow-hidden rounded-[13px] bg-gray-200 col-start-2 row-start-3 md:col-start-3 md:row-start-2">
-            {aboutPhotos.community.social ? (
+            {aboutPhotos.community.result ? (
               <img
-                src={aboutPhotos.community.social}
+                src={aboutPhotos.community.result}
                 class="block h-full w-full object-cover"
-                alt="BBQの様子"
+                alt="ハッカソンの結果発表の様子"
                 loading="lazy"
                 decoding="async"
               />
             ) : null}
             <span class="absolute bottom-[10px] left-[10px] rounded-full bg-gray-600 px-3 py-1 text-[10px] leading-[1.3] text-white md:bottom-[14px] md:left-[14px] md:text-xs">
-              写真：BBQ
+              写真：結果発表
             </span>
           </div>
         </div>
