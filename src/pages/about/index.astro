@@ -529,27 +529,14 @@ const posts = (await getAllPosts()).slice(0, 3);
               </a>
               <div
                 class:list={[
-                  "relative flex min-w-0 flex-col p-5",
+                  "flex min-w-0 flex-col p-5",
                   index === 0 ? "md:py-6 md:px-7" : "md:p-5",
                 ]}
               >
-                <span
-                  class:list={[
-                    "absolute -top-[28px] right-[18px] z-10 font-['Rubik_Doodle_Shadow'] text-[56px] leading-none text-blue-500",
-                    index === 1 &&
-                      "-top-[21px] right-3 text-[38px] md:top-3 md:right-[18px] md:text-[43px]",
-                    index === 2 &&
-                      "-top-5 right-[10px] text-[38px] md:text-[40px]",
-                  ]}
-                  aria-hidden="true"
-                >
-                  {String(index + 1).padStart(2, "0")}
-                </span>
                 <div
                   class:list={[
                     "flex flex-wrap items-center gap-2.5 text-[11px] text-gray-500",
                     index > 0 && "max-md:text-xs",
-                    index === 1 && "md:max-w-[calc(100%-60px)]",
                   ]}
                 >
                   {post.tags?.[0] && (
@@ -567,7 +554,6 @@ const posts = (await getAllPosts()).slice(0, 3);
                     index === 0
                       ? "text-lg md:text-2xl md:leading-[1.5]"
                       : "text-[15px] md:text-[17px] md:leading-[1.5]",
-                    index === 1 && "md:max-w-[calc(100%-60px)]",
                   ]}
                 >
                   <a
