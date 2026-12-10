@@ -206,7 +206,7 @@ const posts = (await getAllPosts()).slice(0, 3);
                   {activity.photo ? (
                     <img
                       src={activity.photo}
-                      class="block h-full w-full max-w-[210px] object-contain mix-blend-multiply md:max-w-none"
+                      class="block h-full w-full max-w-[210px] object-contain md:max-w-none"
                       alt=""
                       width={activity.width}
                       height={activity.height}
@@ -743,8 +743,10 @@ const posts = (await getAllPosts()).slice(0, 3);
             {aboutPhotos.companies ? (
               <img
                 src={aboutPhotos.companies}
-                class="block w-full max-h-[145px] object-contain mix-blend-multiply md:max-h-[190px]"
+                class="block h-auto w-full max-h-[145px] object-contain md:max-h-[190px]"
                 alt="企業の方と学生が話し合うイメージ"
+                width="567"
+                height="416"
                 loading="lazy"
                 decoding="async"
               />
