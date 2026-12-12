@@ -1,6 +1,5 @@
 ---
 import Layout from "../../layouts/Layout.astro";
-import TwoLine from "../../components/TwoLine.astro";
 import BlogArticleView from "../../components/BlogArticleView.astro";
 import {
   getAllPosts,
@@ -134,10 +133,6 @@ const toAbsoluteUrl = (url: string) => new URL(url, Astro.site).href;
       // 本文等に "</script>" が含まれても script タグを脱出できないよう < をエスケープ
     }).replace(/</g, "\\u003c")}
   ></script>
-  <header>
-    <TwoLine />
-  </header>
-
   <BlogArticleView
     post={post}
     prevPost={prevPost}

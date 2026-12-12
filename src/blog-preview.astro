@@ -1,6 +1,5 @@
 ---
 import Layout from "./layouts/Layout.astro";
-import TwoLine from "./components/TwoLine.astro";
 import BlogArticleView from "./components/BlogArticleView.astro";
 import NewsCard from "./components/NewsCard";
 import {
@@ -46,10 +45,6 @@ const canonicalURL = canonicalUrl(
 ---
 
 <Layout title={pageTitle} canonicalURL={canonicalURL} noindex={true}>
-  <header>
-    <TwoLine />
-  </header>
-
   {post ? (
     <>
       {/* プレビュー中バナー */}
