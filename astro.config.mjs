@@ -1,7 +1,7 @@
 // @ts-check
 import { existsSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { defineConfig } from "astro/config";
+import { defineConfig, passthroughImageService } from "astro/config";
 import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
 import vercel from "@astrojs/vercel";
@@ -70,6 +70,12 @@ export default defineConfig({
         !page.includes("/blog/preview") && !page.includes("/dev/"),
     }),
   ],
+  // astro:assets の画像変換は使っていないため、sharp を通さない passthrough にする。
+  // Vercel の SSR ビルドに含まれる /_image から、sharp の脆弱性を突かれないようにするため
+  // （画像変換を使うことにしたら、この設定を外し、sharp が修正版であることを確かめる）
+  image: {
+    service: passthroughImageService(),
+  },
   output: "static",
   // Astro 7 の既定（"jsx"）はインライン要素の間の空白を消すため、6 までの扱いに固定する
   compressHTML: true,
