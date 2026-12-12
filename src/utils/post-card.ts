@@ -35,10 +35,17 @@ export type PostCardItem = {
   tags: string[];
   // 自サイトは /blog/{id}、外部は整えた URL
   url: string;
-  external: { site: ExternalSite; label: ExternalSiteLabel } | null;
+  external: {
+    site: ExternalSite;
+    label: ExternalSiteLabel;
+    // microCMS にサムネイルがあったか。無ければ OGP 画像を探す（lib/og-image.ts）
+    hasOwnImage: boolean;
+  } | null;
 };
 
 const SAMPLE_IMAGE = "/thumbnail_sample.jpg";
+// 外部サイトの記事で、サムネイルも OGP 画像も無いときに出すシンボル（spec 008 D8）
+export const EXTERNAL_FALLBACK_IMAGE = "/mainCharm.svg";
 const SAMPLE_AUTHOR_IMAGE = "/icon_sample.jpg";
 
 /**
@@ -111,14 +118,18 @@ export function fromExternalPost(
       id: post.id,
       title: post.title,
       description: post.description,
-      image: post.image?.url || SAMPLE_IMAGE,
+      image: post.image?.url || EXTERNAL_FALLBACK_IMAGE,
       author: post.author,
       role: post.role ?? "",
       authorImage: post.authorImage?.authorImage?.url || SAMPLE_AUTHOR_IMAGE,
       publishedAt: post.publishedAt,
       tags: (post.tags ?? []).map((tag) => tag.name),
       url: checked.href,
-      external: { site, label: SITE_LABELS[site] },
+      external: {
+        site,
+        label: SITE_LABELS[site],
+        hasOwnImage: Boolean(post.image?.url),
+      },
     },
   };
 }
@@ -145,6 +156,21 @@ export function toPostCardItems(
   return items.sort(
     (a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt),
   );
+}
+
+/**
+ * 外部サイトのバッジの下地と文字・アイコンの色（spec 008 D9）。
+ * ブランドの色と同じ色味のまま、下地の上でコントラスト 4.5:1 以上になるようにした色（tailwind.css の @theme）
+ */
+export function externalSiteBadgeClass(site: ExternalSite): string {
+  switch (site) {
+    case "Zenn":
+      return "bg-zenn-tint text-zenn";
+    case "Qiita":
+      return "bg-qiita-tint text-qiita";
+    default:
+      return "bg-white text-gray-900";
+  }
 }
 
 /** 新しいタブで開く外部サイトの記事の読み上げ用ラベル */
