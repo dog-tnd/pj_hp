@@ -6,6 +6,7 @@ import {
   getImageUrl,
 } from "../../lib/microcms";
 import { formatDotDate } from "../../utils/date";
+import { blogPostPath } from "../../utils/url";
 
 // 写真は public/about/ に配置し、対応するパスを設定する。
 // 空文字の枠はダミーを表示する。
@@ -523,7 +524,7 @@ const posts = (await getAllPosts()).slice(0, 3);
                   index === 1 && posts.length < 3 && "md:min-h-[200px]",
                   index === 2 && "md:min-h-[132px]",
                 ]}
-                href={`/blog/${post.id}`}
+                href={blogPostPath(post.id)}
                 aria-hidden="true"
                 tabindex="-1"
               >
@@ -566,7 +567,7 @@ const posts = (await getAllPosts()).slice(0, 3);
                 >
                   <a
                     class="text-gray-900 no-underline hover:text-blue-700"
-                    href={`/blog/${post.id}`}
+                    href={blogPostPath(post.id)}
                   >
                     {post.title}
                   </a>
@@ -597,7 +598,7 @@ const posts = (await getAllPosts()).slice(0, 3);
               posts.length === 2 && "md:col-span-2",
               posts.length === 3 && "md:col-start-3",
             ]}
-            href="/blog"
+            href="/blog/"
           >
             <span class="hidden gap-1.5 md:flex" aria-hidden="true">
               <i class="h-[10px] w-[10px] rounded-full bg-red-400"></i>
@@ -628,7 +629,7 @@ const posts = (await getAllPosts()).slice(0, 3);
         </div>
       ) : (
         <p class="text-[15px] leading-[1.9] text-gray-600">
-          記事は準備中です。<a href="/blog">テックブログを見る</a>
+          記事は準備中です。<a href="/blog/">テックブログを見る</a>
         </p>
       )}
     </section>
@@ -734,7 +735,7 @@ const posts = (await getAllPosts()).slice(0, 3);
             </p>
             <a
               class="inline-flex h-12 items-center gap-2 rounded-[10px] border border-blue-500 bg-white px-4.5 text-sm font-bold text-blue-700 transition-colors hover:bg-blue-50 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 lg:h-11"
-              href="/contact"
+              href="/contact/"
             >
               お問い合わせページへ <span aria-hidden="true">→</span>
             </a>

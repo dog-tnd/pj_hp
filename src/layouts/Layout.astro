@@ -2,6 +2,7 @@
 import "../styles/tailwind.css";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
+import { canonicalUrl } from "../utils/url";
 
 interface Props {
   title: string;
@@ -18,7 +19,7 @@ const {
   title,
   description = "TNDは東京理科大学野田キャンパスで活動するプログラミングサークルです。2024年設立、約20名のメンバーがWeb開発とデータサイエンスに、ハッカソンやチーム開発を通して取り組んでいます。",
   image = "/og.png",
-  canonicalURL = Astro.url.href,
+  canonicalURL: canonicalInput = Astro.url.pathname,
   keywords = [
     "東京理科大学",
     "プログラミングサークル",
@@ -31,6 +32,9 @@ const {
   type = "website",
   noindex = false,
 } = Astro.props;
+
+// canonical・og:url は必ず末尾スラッシュありで出す（spec 009）。404 は対象外
+const canonicalURL = canonicalUrl(canonicalInput, Astro.site);
 
 const siteURL = "https://tus-tnd.com";
 const fullImageURL = image.startsWith("http") ? image : `${siteURL}${image}`;

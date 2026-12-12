@@ -82,6 +82,13 @@ export default defineConfig({
     },
   },
   site: "https://tus-tnd.com/",
+  // 本番（GitHub Pages）はスラッシュありの URL が 200 で、スラッシュなしはリダイレクトされる。
+  // canonical・リンクもスラッシュありにそろえる（spec 009）
+  trailingSlash: "always",
+  redirects: {
+    // 記事の ID を変えたときの旧 URL。GitHub Pages は 301 を返せないので、転送用の HTML が出力される
+    "/blog/2026-3-16-TND&WILL-hackathon": "/blog/2026-3-16-TNDxWILL-hackathon/",
+  },
   base: "",
   adapter: ssrPreview ? vercel() : undefined,
 });

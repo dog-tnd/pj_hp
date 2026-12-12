@@ -8,18 +8,19 @@ interface Link {
 }
 
 const links: Link[] = [
-  { href: "/about", label: "私たちについて" },
-  { href: "/blog", label: "テックブログ" },
-  { href: "/faq", label: "よくある質問" },
-  { href: "/contact", label: "お問い合わせ" },
+  { href: "/about/", label: "私たちについて" },
+  { href: "/blog/", label: "テックブログ" },
+  { href: "/faq/", label: "よくある質問" },
+  { href: "/contact/", label: "お問い合わせ" },
 ];
 
-// 現在地判定：/blog のみ前方一致、それ以外は完全一致＋末尾スラッシュ許容
+// 現在地判定：/blog/ のみ前方一致、それ以外は完全一致（末尾のスラッシュの有無によらず比べる）
 const pathname = Astro.url.pathname;
+const stripSlash = (path: string) => path.replace(/\/$/, "");
 const isCurrent = (href: string) =>
-  href === "/blog"
+  href === "/blog/"
     ? pathname.startsWith("/blog")
-    : pathname === href || pathname === `${href}/`;
+    : stripSlash(pathname) === stripSlash(href);
 ---
 
 <header class="sticky top-0 z-50 h-14 bg-gray-50/85 backdrop-blur-md">

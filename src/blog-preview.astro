@@ -10,6 +10,7 @@ import {
   type BlogPost,
 } from "./lib/microcms";
 import { formatDotDate } from "./utils/date";
+import { blogPostPath, canonicalUrl } from "./utils/url";
 
 // このページは astro.config.mjs の injectRoute で /blog/preview として
 // Vercel ビルド時と dev 時のみ注入される（本番=GitHub Pages の静的ビルドには含めない）。
@@ -38,10 +39,10 @@ if (contentId) {
 const pageTitle = post ? `【プレビュー】${post.title}` : "プレビュー";
 
 // canonical / og:url に draftKey を載せないよう、クエリ無しのURLに固定する
-const canonicalURL = new URL(
-  contentId ? `/blog/${contentId}` : "/blog",
+const canonicalURL = canonicalUrl(
+  contentId ? blogPostPath(contentId) : "/blog/",
   Astro.site,
-).href;
+);
 ---
 
 <Layout title={pageTitle} canonicalURL={canonicalURL} noindex={true}>

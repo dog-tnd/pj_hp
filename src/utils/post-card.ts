@@ -1,6 +1,7 @@
 // 記事カードの項目（自サイトの記事と外部サイトの記事を同じ形にそろえたもの）。spec 008
 // microCMS のクライアントは読み込まない（dev ページで固定のデータから使うため）。型だけ読む
 import type { BlogPost, ExternalPost } from "../lib/microcms";
+import { blogPostPath } from "./url";
 
 export const EXTERNAL_SITES = ["Zenn", "Qiita", "その他"] as const;
 export type ExternalSite = (typeof EXTERNAL_SITES)[number];
@@ -80,7 +81,7 @@ export function fromBlogPost(post: BlogPost): PostCardItem {
     authorImage: post.authorImage?.authorImage?.url || SAMPLE_AUTHOR_IMAGE,
     publishedAt: post.publishedAt ?? post.updatedAt,
     tags: (post.tags ?? []).map((tag) => tag.name),
-    url: `/blog/${post.id}`,
+    url: blogPostPath(post.id),
     external: null,
   };
 }

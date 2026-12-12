@@ -26,8 +26,8 @@ const pages = Object.keys(import.meta.glob("./*.astro"))
       <ul class="space-y-2">
         {pages.map((name) => (
           <li>
-            <a class="text-blue-600 underline" href={`/dev/${name}`}>
-              /dev/{name}
+            <a class="text-blue-600 underline" href={`/dev/${name}/`}>
+              /dev/{name}/
             </a>
           </li>
         ))}
@@ -36,7 +36,7 @@ const pages = Object.keys(import.meta.glob("./*.astro"))
 
     <p class="mt-10 text-sm text-gray-500">
       追加方法: <code>src/dev-pages/&lt;name&gt;.astro</code> を作成すると
-      <code>/dev/&lt;name&gt;</code> で開けるようになります。
+      <code>/dev/&lt;name&gt;/</code> で開けるようになります。
     </p>
   </main>
 </Layout>

@@ -5,6 +5,7 @@ import { sanitizeBlogHtml } from "../utils/sanitize";
 import { convertInlineCode } from "../utils/inline-code";
 import { highlightCodeBlocks } from "../utils/highlight";
 import { buildToc } from "../utils/toc";
+import { blogPostPath, canonicalUrl } from "../utils/url";
 import ShareButtons from "./blog/ShareButtons.astro";
 import TocList from "./blog/TocList.astro";
 
@@ -44,7 +45,7 @@ try {
 }
 
 // シェア・canonical 用 URL（本番の記事URLを指す）
-const canonicalURL = new URL(`/blog/${post.id}`, Astro.site);
+const canonicalURL = canonicalUrl(blogPostPath(post.id), Astro.site);
 // 本文の整形: サニタイズ → インラインコード変換 → 目次 → コードブロックのハイライト。
 // Shiki はインラインstyleで着色するため、必ずサニタイズより後に適用する
 const toc = buildToc(convertInlineCode(sanitizeBlogHtml(post.body)));
@@ -69,7 +70,7 @@ const hasToc = toc.items.length >= 2;
           <span aria-hidden="true">/</span>
         </li>
         <li class="flex items-center gap-2">
-          <a href="/blog" class="hover:text-gray-900 hover:underline">
+          <a href="/blog/" class="hover:text-gray-900 hover:underline">
             テックブログ
           </a>
           <span aria-hidden="true">/</span>
@@ -80,7 +81,7 @@ const hasToc = toc.items.length >= 2;
       </ol>
     </nav>
     <a
-      href="/blog"
+      href="/blog/"
       class="-ml-1 mb-2 inline-flex min-h-[44px] items-center gap-1 px-1 text-[13px] text-gray-500 hover:text-gray-900 lg:hidden"
     >
       <svg
@@ -234,7 +235,7 @@ const hasToc = toc.items.length >= 2;
         <div class="flex flex-wrap items-center gap-3">
           <span class="text-[13px] text-gray-500">シェア</span>
           <ShareButtons
-            url={canonicalURL.href}
+            url={canonicalURL}
             title={post.title}
             variant="labeled"
           />
@@ -292,7 +293,7 @@ const hasToc = toc.items.length >= 2;
           </a>
         ) : (
           <a
-            href="/blog"
+            href="/blog/"
             class="flex items-center gap-1.5 rounded-[14px] border border-gray-200 px-6 py-5 text-[15px] font-bold text-gray-900 transition-colors hover:border-gray-300 hover:bg-gray-50"
           >
             <svg
@@ -336,7 +337,7 @@ const hasToc = toc.items.length >= 2;
           </a>
         ) : (
           <a
-            href="/blog"
+            href="/blog/"
             class="flex items-center justify-end gap-1.5 rounded-[14px] border border-gray-200 px-6 py-5 text-[15px] font-bold text-gray-900 transition-colors hover:border-gray-300 hover:bg-gray-50"
           >
             テックブログ一覧へ
@@ -376,11 +377,7 @@ const hasToc = toc.items.length >= 2;
         <p class="mb-3 font-['Inter'] text-xs tracking-widest text-gray-500">
           SHARE
         </p>
-        <ShareButtons
-          url={canonicalURL.href}
-          title={post.title}
-          variant="icon"
-        />
+        <ShareButtons url={canonicalURL} title={post.title} variant="icon" />
       </div>
       <div class="mt-5 border-t border-gray-200 pt-3">
         <a
@@ -421,7 +418,7 @@ const hasToc = toc.items.length >= 2;
             関連記事
           </h2>
           <a
-            href="/blog"
+            href="/blog/"
             class="text-sm font-medium text-blue-600 hover:underline"
           >
             すべての記事を見る
