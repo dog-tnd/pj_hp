@@ -2,6 +2,7 @@
 import { getImageUrl, getAuthorImageUrl, type BlogPost } from "../lib/microcms";
 import { formatDotDate } from "../utils/date";
 import { sanitizeBlogHtml } from "../utils/sanitize";
+import { normalizeHeadings } from "../utils/headings";
 import { convertInlineCode } from "../utils/inline-code";
 import { highlightCodeBlocks } from "../utils/highlight";
 import { buildToc } from "../utils/toc";
@@ -46,9 +47,13 @@ try {
 
 // シェア・canonical 用 URL（本番の記事URLを指す）
 const canonicalURL = canonicalUrl(blogPostPath(post.id), Astro.site);
-// 本文の整形: サニタイズ → インラインコード変換 → 目次 → コードブロックのハイライト。
+// 本文の整形: サニタイズ → 見出しのレベルをそろえる → インラインコード変換 → 目次 → コードブロックのハイライト。
 // Shiki はインラインstyleで着色するため、必ずサニタイズより後に適用する
-const toc = buildToc(convertInlineCode(sanitizeBlogHtml(post.body)));
+const headings = normalizeHeadings(sanitizeBlogHtml(post.body));
+for (const warning of headings.warnings) {
+  console.warn(`記事 ${post.id} の本文の見出し：${warning}`);
+}
+const toc = buildToc(convertInlineCode(headings.html));
 const bodyHtml = await highlightCodeBlocks(toc.html);
 // 見出しが2つ未満の記事では、目次（右の列・目次バー・目次ボタン）を出さない
 const hasToc = toc.items.length >= 2;
