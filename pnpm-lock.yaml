@@ -4,6 +4,9 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+overrides:
+  ws@>=8.0.0 <8.23.0: ^8.23.0
+
 importers:
 
   .:
@@ -1333,7 +1336,7 @@ packages:
     engines: {node: '>= 20'}
     peerDependencies:
       '@aws-sdk/credential-provider-web-identity': '*'
-      ws: '>=8'
+      ws: ^8.23.0
     peerDependenciesMeta:
       '@aws-sdk/credential-provider-web-identity':
         optional: true

@@ -41,5 +41,10 @@
   "lint-staged": {
     "*": "prettier --write --ignore-unknown"
   },
-  "packageManager": "pnpm@10.19.0"
+  "packageManager": "pnpm@10.19.0",
+  "pnpm": {
+    "overrides": {
+      "ws@>=8.0.0 <8.23.0": "^8.23.0"
+    }
+  }
 }
