@@ -1,11 +1,11 @@
 // @ts-check
 import { existsSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { defineConfig } from "astro/config";
+import { defineConfig, passthroughImageService } from "astro/config";
 import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
-import tailwind from "@astrojs/tailwind";
 import vercel from "@astrojs/vercel";
+import tailwindcss from "@tailwindcss/vite";
 
 // Vercel ビルド時のみ SSR プレビュー（/blog/preview）を有効化する。
 // 本番（GitHub Pages）の静的ビルドには影響しない。
@@ -61,7 +61,6 @@ function devPagesRoutes() {
 export default defineConfig({
   integrations: [
     react(),
-    tailwind(),
     blogPreviewRoute(),
     devPagesRoutes(),
     // ビルドされた全ページ（microCMS の記事を含む）から sitemap を自動生成する
@@ -71,8 +70,31 @@ export default defineConfig({
         !page.includes("/blog/preview") && !page.includes("/dev/"),
     }),
   ],
+  // astro:assets の画像変換は使っていないため、sharp を通さない passthrough にする。
+  // Vercel の SSR ビルドに含まれる /_image から、sharp の脆弱性を突かれないようにするため
+  // （画像変換を使うことにしたら、この設定を外し、sharp が修正版であることを確かめる）
+  image: {
+    service: passthroughImageService(),
+  },
   output: "static",
+  // Astro 7 の既定（"jsx"）はインライン要素の間の空白を消すため、6 までの扱いに固定する
+  compressHTML: true,
+  vite: {
+    plugins: [tailwindcss()],
+    build: {
+      // Vite 8 の既定（Lightning CSS）は animation と animation-timeline を一括指定にまとめ、
+      // ブラウザが無効として捨てるため（ヘッダーのスクロール連動が効かなくなる）、Vite 7 までの esbuild で圧縮する
+      cssMinify: "esbuild",
+    },
+  },
   site: "https://tus-tnd.com/",
+  // 本番（GitHub Pages）はスラッシュありの URL が 200 で、スラッシュなしはリダイレクトされる。
+  // canonical・リンクもスラッシュありにそろえる（spec 009）
+  trailingSlash: "always",
+  redirects: {
+    // 記事の ID を変えたときの旧 URL。GitHub Pages は 301 を返せないので、転送用の HTML が出力される
+    "/blog/2026-3-16-TND&WILL-hackathon": "/blog/2026-3-16-TNDxWILL-hackathon/",
+  },
   base: "",
   adapter: ssrPreview ? vercel() : undefined,
 });

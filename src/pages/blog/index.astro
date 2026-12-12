@@ -1,20 +1,22 @@
 ---
-import Layout from '../../layouts/Layout.astro';
-import MenuLayout from '../../components/MenuLayout.astro';
-import TwoLine from '../../components/TwoLine.astro';
-import NewsCard from '../../components/NewsCard';
-import { getAllPosts, getImageUrl, getAuthorImageUrl } from '../../lib/microcms';
-import { formatDotDate } from '../../utils/date';
+import Layout from "../../layouts/Layout.astro";
+import NewsCard from "../../components/NewsCard";
+import { getPostCardItems } from "../../lib/post-cards";
+import {
+  externalAriaLabel,
+  externalSiteBadgeClass,
+} from "../../utils/post-card";
+import { formatDotDate } from "../../utils/date";
 
-// ブログ記事の取得（microCMS から公開済み記事を全件取得、publishedAt 降順）
-const sortedPosts = await getAllPosts();
+// 自サイトの記事と外部サイトの記事を、公開日時の新しい順に1つの並びにする（spec 008）
+const sortedPosts = await getPostCardItems();
 
-// すべてのタグを収集（使用頻度順）。tags は categories 参照なので name を集計
+// すべてのタグを収集（使用頻度順）。tags はカテゴリの名前の配列
 const tagCounts = new Map<string, number>();
 sortedPosts
-  .flatMap(post => post.tags || [])
-  .forEach(tag => {
-    tagCounts.set(tag.name, (tagCounts.get(tag.name) || 0) + 1);
+  .flatMap((post) => post.tags)
+  .forEach((tag) => {
+    tagCounts.set(tag, (tagCounts.get(tag) || 0) + 1);
   });
 
 // 使用頻度順にソートされた全タグ
@@ -26,221 +28,280 @@ const allTagsSorted = Array.from(tagCounts.entries())
 const primaryTags = allTagsSorted.slice(0, 8);
 // 残りのタグ
 const remainingTags = allTagsSorted.slice(8);
-
-
 ---
+
 <Layout
   title="ブログ | プログラミングサークル TND"
   description="東京理科大学のプログラミングサークルTNDのテックブログ。メンバーが書いたプログラミングやWeb開発の技術記事、イベントなどの活動報告を掲載しています。"
 >
-  <header>
-    <TwoLine />
-  </header>
+  <!-- Layout が <main> を持つので div。幅と余白は docs/design/README.md に合わせる -->
+  <div class="mx-auto max-w-[1440px] px-6 lg:px-20">
+    <!-- ページの見出し（docs/design/README.md「ページの見出し」） -->
+    <div class="grid grid-cols-1 gap-5 pt-[72px] lg:pt-[104px] custom-md:grid-cols-[minmax(0,1fr)_480px] custom-md:items-end custom-md:gap-16">
+      <div>
+        <p class="text-[11px] font-medium leading-relaxed tracking-[0.2em] text-gray-500 lg:text-sm lg:leading-5 lg:tracking-[0.22em]">
+          TOKYO UNIVERSITY OF SCIENCE /
+          <span class="whitespace-nowrap">NODA CAMPUS</span>
+        </p>
+        <p
+          aria-hidden="true"
+          class="mt-3.5 font-['Rubik_Doodle_Shadow'] text-[42px] leading-none text-blue-500 md:text-[64px] lg:mt-5 lg:text-[72px] custom-md:text-[92px]"
+        >
+          BLOG
+        </p>
+        <h1 class="mt-4 text-[22px] font-bold tracking-[0.04em] text-gray-900 lg:mt-6 lg:text-[30px]">
+          テックブログ
+        </h1>
+      </div>
+      <p class="max-w-[560px] text-[15px] leading-[1.9] text-gray-600 lg:text-lg lg:leading-loose custom-md:max-w-none">
+        TNDメンバーが書いた技術記事や活動報告を紹介しています。プログラミングやWeb開発に関する知見を共有しています。
+      </p>
+    </div>
 
-  <main class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-    <!-- Hero Section -->
-    <MenuLayout>
-      <section class="mb-16">
-        <h2 class="mb-8 text-gray-900 md:pt-[3rem]" style="color: #000; font-family: 'Rubik Doodle Shadow'; font-size: 38px; font-style: normal; font-weight: 400; line-height: normal;">Blog</h2>
-        <div class="prose prose-lg max-w-xg text-gray-600 md:max-w-md lg:max-w-xl">
-          <p>
-            TNDメンバーが書いた技術記事や活動報告を紹介しています。プログラミングやWeb開発に関する知見を共有しています。
+    <div class="pt-12 lg:pt-24">
+      <!-- すべての記事（デザインシステム「項目の見出し」の上置き。カードの一覧は幅が要るので見出しを上に置く） -->
+      <section
+        id="all-posts"
+        aria-labelledby="all-posts-heading"
+        class="grid grid-cols-1 gap-3.5 border-t border-gray-200 pt-8 animate-fade-in animation-delay-300 lg:gap-8 lg:pt-[52px]"
+      >
+        <div>
+          <p
+            aria-hidden="true"
+            class="font-['Rubik_Doodle_Shadow'] text-2xl leading-tight text-blue-500 lg:text-[28px]"
+          >
+            ALL POSTS
           </p>
+          <h2
+            id="all-posts-heading"
+            class="mt-2 text-[19px] font-bold lg:mt-2.5 lg:text-2xl"
+          >
+            すべての記事
+          </h2>
         </div>
 
-        <!-- タグフィルター -->
-        <div class="mt-8 md:mr-44 custom-md:mr-0">
-          <h3 class="text-lg font-semibold mb-4 text-gray-900">タグで絞り込み</h3>
+        <!-- タグフィルター（絞り込む記事の一覧のすぐ上に置く。ボタンの見た目と動きは今のまま） -->
+        <div>
+          <h3 class="text-lg font-semibold mb-4 text-gray-900">
+            タグで絞り込み
+          </h3>
           <div class="flex flex-wrap gap-2">
-            <button class="px-3 py-1 bg-blue-500 text-white rounded-full text-sm hover:bg-blue-600 active:bg-blue-700 transition-colors tag-filter active" data-tag="all">
+            <button
+              class="px-3 py-1 bg-blue-500 text-white rounded-full text-sm hover:bg-blue-600 active:bg-blue-700 transition-colors tag-filter active"
+              data-tag="all"
+            >
               すべて
             </button>
-            {primaryTags.map(tag => (
-              <button class={`px-3 py-1 bg-gray-200 text-gray-700 rounded-full text-sm hover:bg-blue-500 hover:text-white active:bg-blue-700 transition-colors tag-filter`} data-tag={tag}>
+            {primaryTags.map((tag) => (
+              <button
+                class={`px-3 py-1 bg-gray-200 text-gray-700 rounded-full text-sm hover:bg-blue-500 hover:text-white active:bg-blue-700 transition-colors tag-filter`}
+                data-tag={tag}
+              >
                 {tag}
               </button>
             ))}
             {remainingTags.length > 0 && (
               <>
                 <div id="remaining-tags" class="hidden flex-wrap gap-2">
-                  {remainingTags.map(tag => (
-                    <button class={`px-3 py-1 bg-gray-200 text-gray-700 rounded-full text-sm hover:bg-blue-500 hover:text-white active:bg-blue-700 transition-colors tag-filter`} data-tag={tag}>
+                  {remainingTags.map((tag) => (
+                    <button
+                      class={`px-3 py-1 bg-gray-200 text-gray-700 rounded-full text-sm hover:bg-blue-500 hover:text-white active:bg-blue-700 transition-colors tag-filter`}
+                      data-tag={tag}
+                    >
                       {tag}
                     </button>
                   ))}
                 </div>
-                <button id="show-all-tags" class="px-3 py-1 bg-gray-100 text-gray-600 rounded-full text-sm hover:bg-gray-200 transition-colors border border-gray-300">
+                <button
+                  id="show-all-tags"
+                  class="px-3 py-1 bg-gray-100 text-gray-600 rounded-full text-sm hover:bg-gray-200 transition-colors border border-gray-300"
+                >
                   +{remainingTags.length}個すべて表示
                 </button>
-                <button id="hide-tags" class="px-3 py-1 bg-gray-100 text-gray-600 rounded-full text-sm hover:bg-gray-200 transition-colors border border-gray-300 hidden">
+                <button
+                  id="hide-tags"
+                  class="px-3 py-1 bg-gray-100 text-gray-600 rounded-full text-sm hover:bg-gray-200 transition-colors border border-gray-300 hidden"
+                >
                   折りたたむ
                 </button>
               </>
             )}
           </div>
         </div>
-      </section>
-    </MenuLayout>
 
-    <!-- すべての記事 -->
-    <section id="all-posts" class="py-16 animate-fade-in animation-delay-300">
-      <div class="container mx-auto px-4">
-        <h2 class="text-2xl font-bold mb-8 flex items-center">
-          <span class="w-8 h-8 bg-blue-500 rounded-full mr-3 flex items-center justify-center text-white">
-            📝
-          </span>
-          すべての記事
-        </h2>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 custom-md:grid-cols-3 gap-6 w-full" id="posts-container">
+        <div
+          class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 custom-md:grid-cols-3 gap-6 w-full"
+          id="posts-container"
+        >
           {sortedPosts.map((post, index) => {
-            const postUrl = `/blog/${post.id}`;
-            const postTags = (post.tags || []).map(tag => tag.name);
+            const postTags = post.tags;
 
             return (
-              <div class="animate-fade-in post-card" style={`animation-delay: ${0.4 + (index % 6) * 0.1}s`} data-tags={JSON.stringify(postTags)}>
+              <div
+                class="animate-fade-in post-card"
+                style={`animation-delay: ${0.4 + (index % 6) * 0.1}s`}
+                data-tags={JSON.stringify(postTags)}
+              >
                 <NewsCard
-                  image={getImageUrl(post)}
+                  image={post.image}
                   title={post.title}
                   description={post.description}
                   author={post.author}
                   role={post.role}
-                  authorImage={getAuthorImageUrl(post)}
+                  authorImage={post.authorImage}
                   date={formatDotDate(post.publishedAt)}
-                  url={postUrl}
+                  url={post.url}
+                  external={
+                    post.external
+                      ? {
+                          label: post.external.label,
+                          badgeClass: externalSiteBadgeClass(
+                            post.external.site,
+                          ),
+                        }
+                      : undefined
+                  }
+                  ariaLabel={externalAriaLabel(post)}
                   client:load
                 />
               </div>
             );
           })}
         </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="mt-24 border-t border-gray-200 py-8">
-    <div class="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
-      <p class="text-sm text-gray-500">© 2026 TND All Rights Reserved.</p>
+      </section>
     </div>
-  </footer>
+  </div>
 
-<script is:inline>
-  // タグフィルタリング機能
-  document.addEventListener('DOMContentLoaded', function() {
-
-    const postCards = document.querySelectorAll('.post-card');
-    const showAllTagsBtn = document.getElementById('show-all-tags');
-    const hideTagsBtn = document.getElementById('hide-tags');
-    const remainingTags = document.getElementById('remaining-tags');
-
-    // タグ表示/非表示の切り替え
-    if (showAllTagsBtn) {
-      showAllTagsBtn.addEventListener('click', function() {
-        remainingTags.classList.remove('hidden');
-        remainingTags.classList.add('flex');
-        showAllTagsBtn.classList.add('hidden');
-        hideTagsBtn.classList.remove('hidden');
-      });
-    }
-
-    if (hideTagsBtn) {
-      hideTagsBtn.addEventListener('click', function() {
-        remainingTags.classList.add('hidden');
-        remainingTags.classList.remove('flex');
-        hideTagsBtn.classList.add('hidden');
-        showAllTagsBtn.classList.remove('hidden');
-      });
-    }
-
+  <script is:inline>
     // タグフィルタリング機能
-    function updateTagFilters() {
-      const currentTagFilters = document.querySelectorAll('.tag-filter');
-      currentTagFilters.forEach(filter => {
-        filter.addEventListener('click', function() {
-          const selectedTag = filter.getAttribute('data-tag');
+    document.addEventListener("DOMContentLoaded", function () {
+      const postCards = document.querySelectorAll(".post-card");
+      const showAllTagsBtn = document.getElementById("show-all-tags");
+      const hideTagsBtn = document.getElementById("hide-tags");
+      const remainingTags = document.getElementById("remaining-tags");
 
-          // アクティブなボタンのスタイルを更新
-          currentTagFilters.forEach(f => {
-            f.classList.remove('active', 'bg-blue-500', 'text-white', 'bg-blue-600', 'bg-blue-700');
-            f.classList.add('bg-gray-200', 'text-gray-700');
-          });
+      // タグ表示/非表示の切り替え
+      if (showAllTagsBtn) {
+        showAllTagsBtn.addEventListener("click", function () {
+          remainingTags.classList.remove("hidden");
+          remainingTags.classList.add("flex");
+          showAllTagsBtn.classList.add("hidden");
+          hideTagsBtn.classList.remove("hidden");
+        });
+      }
 
-          filter.classList.add('active', 'bg-blue-500', 'text-white');
-          filter.classList.remove('bg-gray-200', 'text-gray-700');
+      if (hideTagsBtn) {
+        hideTagsBtn.addEventListener("click", function () {
+          remainingTags.classList.add("hidden");
+          remainingTags.classList.remove("flex");
+          hideTagsBtn.classList.add("hidden");
+          showAllTagsBtn.classList.remove("hidden");
+        });
+      }
 
-          // 記事をフィルタリング
-          postCards.forEach(card => {
-            const cardTags = JSON.parse(card.getAttribute('data-tags') || '[]');
+      // タグフィルタリング機能
+      function updateTagFilters() {
+        const currentTagFilters = document.querySelectorAll(".tag-filter");
+        currentTagFilters.forEach((filter) => {
+          filter.addEventListener("click", function () {
+            const selectedTag = filter.getAttribute("data-tag");
 
-            if (selectedTag === 'all' || cardTags.includes(selectedTag)) {
-              card.classList.remove('hidden');
-              card.classList.add('animate-fade-in');
-            } else {
-              card.classList.add('hidden');
-              card.classList.remove('animate-fade-in');
-            }
+            // アクティブなボタンのスタイルを更新
+            currentTagFilters.forEach((f) => {
+              f.classList.remove(
+                "active",
+                "bg-blue-500",
+                "text-white",
+                "bg-blue-600",
+                "bg-blue-700",
+              );
+              f.classList.add("bg-gray-200", "text-gray-700");
+            });
+
+            filter.classList.add("active", "bg-blue-500", "text-white");
+            filter.classList.remove("bg-gray-200", "text-gray-700");
+
+            // 記事をフィルタリング
+            postCards.forEach((card) => {
+              const cardTags = JSON.parse(
+                card.getAttribute("data-tags") || "[]",
+              );
+
+              if (selectedTag === "all" || cardTags.includes(selectedTag)) {
+                card.classList.remove("hidden");
+                card.classList.add("animate-fade-in");
+              } else {
+                card.classList.add("hidden");
+                card.classList.remove("animate-fade-in");
+              }
+            });
           });
         });
-      });
+      }
+
+      // 初期化
+      updateTagFilters();
+
+      // タグ表示切り替え後にイベントリスナーを再設定
+      if (showAllTagsBtn) {
+        showAllTagsBtn.addEventListener("click", function () {
+          setTimeout(updateTagFilters, 0);
+        });
+      }
+    });
+  </script>
+  <style>
+    /* アニメーション */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
-    // 初期化
-    updateTagFilters();
-
-    // タグ表示切り替え後にイベントリスナーを再設定
-    if (showAllTagsBtn) {
-      showAllTagsBtn.addEventListener('click', function() {
-        setTimeout(updateTagFilters, 0);
-      });
+    .animate-fade-in {
+      animation: fadeIn 0.6s ease-out forwards;
+      opacity: 0;
     }
-  });
-</script>
 
-<style>
-  /* アニメーション */
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
+    .animation-delay-100 {
+      animation-delay: 0.1s;
+    }
 
-  .animate-fade-in {
-    animation: fadeIn 0.6s ease-out forwards;
-    opacity: 0;
-  }
+    .animation-delay-200 {
+      animation-delay: 0.2s;
+    }
 
-  .animation-delay-100 {
-    animation-delay: 0.1s;
-  }
+    .animation-delay-300 {
+      animation-delay: 0.3s;
+    }
 
-  .animation-delay-200 {
-    animation-delay: 0.2s;
-  }
+    .animation-delay-400 {
+      animation-delay: 0.4s;
+    }
 
-  .animation-delay-300 {
-    animation-delay: 0.3s;
-  }
+    /* ホバーエフェクト */
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
 
-  .animation-delay-400 {
-    animation-delay: 0.4s;
-  }
+    .line-clamp-3 {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
 
-  /* ホバーエフェクト */
-  .line-clamp-2 {
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-
-  .line-clamp-3 {
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-
-  /* スムーズスクロール */
-  html {
-    scroll-behavior: smooth;
-  }
-</style>
+    /* スムーズスクロール */
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</Layout>
