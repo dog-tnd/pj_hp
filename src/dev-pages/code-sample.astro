@@ -15,6 +15,10 @@ const sampleBody = [
   '<pre><code class="language-typescript">type Post = { id: string };\n\nexport function toUrl(post: Post): string {\n  return "/blog/" + post.id;\n}</code></pre>',
   '<pre><code class="language-python">def greet(name: str) -&gt; str:\n    return f"hello {name}"</code></pre>',
   '<pre><code class="language-bash">pnpm install\npnpm dev</code></pre>',
+  "<h2>コードブロック（ファイル名あり）</h2>",
+  // microCMS はファイル名を指定したコードブロックを data-filename 付きの div で包んで返す
+  '<div data-filename="src/pages/index.astro"><pre><code class="language-astro">---\nconst title = "TND";\n---\n&lt;h1&gt;{title}&lt;/h1&gt;</code></pre></div>',
+  '<div data-filename="a&amp;b &lt;x&gt;.sh"><pre><code>echo "記号を含むファイル名はそのまま文字として出る"</code></pre></div>',
   "<h2>コードブロック（フォールバック）</h2>",
   '<pre><code class="language-unknownlang">未対応の言語はハイライト無しで表示される</code></pre>',
   "<pre><code>言語指定なしのコードブロック</code></pre>",

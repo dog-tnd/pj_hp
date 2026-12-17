@@ -246,4 +246,30 @@
     padding: 0.2em 0.4em;
     border-radius: 0.25rem;
   }
+
+  /*
+    ファイル名付きのコードブロック（utils/highlight.ts が出す）。
+    ファイル名の帯をコードの上にくっつけ、上下の余白は外側の囲みで取る
+  */
+  .prose .code-block {
+    margin-top: 1.75em;
+    margin-bottom: 1.75em;
+  }
+  .prose .code-block > pre {
+    margin-top: 0;
+    margin-bottom: 0;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+  }
+  .prose .code-block-filename {
+    padding: 0.5rem 1.5rem;
+    border-top-left-radius: 0.375rem;
+    border-top-right-radius: 0.375rem;
+    background-color: var(--color-gray-700);
+    color: var(--color-gray-200);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    overflow-wrap: anywhere;
+  }
 }

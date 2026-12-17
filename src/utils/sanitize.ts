@@ -47,6 +47,8 @@ export function sanitizeBlogHtml(html: string): string {
       iframe: ["src", "title", "width", "height", "allowfullscreen"],
       code: ["class"],
       pre: ["class"],
+      // ファイル名を指定したコードブロックは <div data-filename="…"><pre>…</pre></div> で届く（utils/highlight.ts で表示する）
+      div: ["data-filename"],
       h1: ["id"],
       h2: ["id"],
       h3: ["id"],
