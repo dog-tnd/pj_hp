@@ -232,4 +232,18 @@
     )::after {
     content: none;
   }
+
+  /*
+    インラインコード：薄いグレーの地・角丸・少し小さい文字（pre の中のコードは除く）。
+    記事本文は set:html で流し込むため、BlogArticleView.astro の <style>（スコープ付き）では当たらない。ここに書く
+  */
+  .prose
+    :where(:not(pre) > code):not(
+      :where([class~="not-prose"], [class~="not-prose"] *)
+    ) {
+    font-size: 0.875em;
+    background-color: var(--color-gray-100);
+    padding: 0.2em 0.4em;
+    border-radius: 0.25rem;
+  }
 }
