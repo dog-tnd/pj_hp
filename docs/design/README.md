@@ -40,6 +40,7 @@
 | 本文・日本語の見出し | Noto Sans JP（400 / 500 / 700） |
 | 英字の見出し・ロゴ | Rubik Doodle Shadow |
 | 数字や「Q」など、小さな欧文 | Inter |
+| 記事本文のコード（インラインコード・コードブロック） | JetBrains Mono（400）。記事ページ（`BlogArticleView`）だけで読み込む |
 
 ### 色
 

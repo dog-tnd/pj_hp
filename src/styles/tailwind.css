@@ -234,17 +234,30 @@
   }
 
   /*
-    インラインコード：薄いグレーの地・角丸・少し小さい文字（pre の中のコードは除く）。
+    記事本文のコードの字体は JetBrains Mono（BlogArticleView.astro で読み込む）。
     記事本文は set:html で流し込むため、BlogArticleView.astro の <style>（スコープ付き）では当たらない。ここに書く
+  */
+  .prose
+    :where(code):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    font-family: "JetBrains Mono", var(--font-mono);
+  }
+
+  /*
+    インラインコード：黒地に淡い青・ふつうの太さ・角丸・少し小さい文字（pre の中のコードは除く）。
+    行をまたいでも、各行の端が角丸になるようにする
   */
   .prose
     :where(:not(pre) > code):not(
       :where([class~="not-prose"], [class~="not-prose"] *)
     ) {
     font-size: 0.875em;
-    background-color: var(--color-gray-100);
+    font-weight: 400;
+    color: var(--color-blue-300);
+    background-color: var(--color-gray-900);
     padding: 0.2em 0.4em;
     border-radius: 0.25rem;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
   }
 
   /*
