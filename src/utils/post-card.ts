@@ -29,6 +29,8 @@ export type PostCardItem = {
   // 空文字のこともある
   role: string;
   authorImage: string;
+  // 著者 ID（筆者アイコンのコンテンツ ID）。筆者アイコンが無ければ null（spec 010）
+  authorId: string | null;
   // ISO 文字列のまま持つ。表示は formatDotDate
   publishedAt: string;
   // カテゴリの name
@@ -86,6 +88,7 @@ export function fromBlogPost(post: BlogPost): PostCardItem {
     author: post.author,
     role: post.role ?? "",
     authorImage: post.authorImage?.authorImage?.url || SAMPLE_AUTHOR_IMAGE,
+    authorId: post.authorImage?.id ?? null,
     publishedAt: post.publishedAt ?? post.updatedAt,
     tags: (post.tags ?? []).map((tag) => tag.name),
     url: blogPostPath(post.id),
@@ -122,6 +125,7 @@ export function fromExternalPost(
       author: post.author,
       role: post.role ?? "",
       authorImage: post.authorImage?.authorImage?.url || SAMPLE_AUTHOR_IMAGE,
+      authorId: post.authorImage?.id ?? null,
       publishedAt: post.publishedAt,
       tags: (post.tags ?? []).map((tag) => tag.name),
       url: checked.href,
