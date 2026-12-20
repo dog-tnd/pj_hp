@@ -1,0 +1,171 @@
+---
+import Layout from "../layouts/Layout.astro";
+import AuthorView from "../components/blog/AuthorView.astro";
+import type { AuthorImageRef, BlogPost, ExternalPost } from "../lib/microcms";
+import { groupPostsByAuthor } from "../utils/authors";
+import { toPostCardItems } from "../utils/post-card";
+
+// microCMS を呼ばずに著者ページを確認するためのサンプル（spec 010）。
+// 記事を著者ごとにまとめる関数に固定のデータを通し、?author=<著者 ID> で表示する著者を切り替える。
+// クエリを読むため、リクエストごとに描画する
+export const prerender = false;
+
+const base = {
+  createdAt: "2026-01-01T00:00:00.000Z",
+  updatedAt: "2026-01-01T00:00:00.000Z",
+  revisedAt: "2026-01-01T00:00:00.000Z",
+};
+const icon = (id: string): AuthorImageRef => ({
+  ...base,
+  id,
+  publishedAt: base.createdAt,
+  authorImage: { url: "/icon_sample.jpg" },
+});
+const blog = (
+  id: string,
+  date: string,
+  authorId: string | null,
+  author: string,
+  role: string,
+  title = `自サイトの記事 ${id}`,
+): BlogPost => ({
+  ...base,
+  id,
+  publishedAt: `${date}T03:00:00.000Z`,
+  title,
+  description: "自サイトの記事の説明文。押すと同じタブで記事ページが開く。",
+  author,
+  role,
+  authorImage: authorId ? icon(authorId) : undefined,
+  image: { url: "/thumbnail_sample.jpg" },
+  tags: [],
+  body: "",
+});
+const external = (
+  id: string,
+  date: string,
+  site: string,
+  url: string,
+  authorId: string | null,
+): ExternalPost => ({
+  ...base,
+  id,
+  publishedAt: `${date}T03:00:00.000Z`,
+  url,
+  site: [site],
+  title: `${site}の記事 ${id}`,
+  description: "外部サイトの記事の説明文。押すと新しいタブで開く。",
+  author: "外部サイトの記事の名前（出ないはず）",
+  role: "外部サイトの記事の役割（出ないはず）",
+  authorImage: authorId ? icon(authorId) : undefined,
+  image: { url: "/thumbnail_sample.jpg" },
+});
+
+const longName = "VeryLongAuthorNameWithoutAnySpacesToCheckOverflow";
+const authors = groupPostsByAuthor(
+  toPostCardItems(
+    [
+      blog("mixed-old", "2026-01-10", "mixed", "古い名前", "古い役割"),
+      blog("mixed-new", "2026-05-10", "mixed", "新しい名前", "新しい役割"),
+      blog("norole-old", "2026-01-11", "norole", "役割なし", "前の役割"),
+      blog("norole-new", "2026-05-11", "norole", "役割なし", ""),
+      blog(
+        "long",
+        "2026-04-01",
+        "long",
+        longName,
+        "データサイエンスチームリーダー・ハッカソン運営担当",
+        "東京理科大学プログラミングサークルTNDが主催する新入生向けTeX入門講座を開きました！という長いタイトル",
+      ),
+      // どの著者にも入らない（ログに出る）
+      blog("no-icon", "2026-03-01", null, "アイコンなし", "メンバー"),
+      // URL が紛らわしい（ログに警告が出る）。記事は著者 one に入る
+      blog("authors", "2026-03-02", "one", "記事1本", "メンバー"),
+    ],
+    [
+      // 自サイトの記事より新しいが、名前・役割には使わない
+      external(
+        "mixed-zenn",
+        "2026-06-01",
+        "Zenn",
+        "https://zenn.dev/tnd/articles/sample",
+        "mixed",
+      ),
+      external(
+        "mixed-qiita",
+        "2026-04-01",
+        "Qiita",
+        "https://qiita.com/tnd/items/sample",
+        "mixed",
+      ),
+      external(
+        "mixed-other",
+        "2025-12-01",
+        "その他",
+        "https://note.com/tnd/n/sample",
+        "mixed",
+      ),
+      // 外部サイトの記事だけの著者（著者ページを作らない）
+      external(
+        "only-zenn",
+        "2026-06-02",
+        "Zenn",
+        "https://zenn.dev/tnd/articles/only",
+        "external-only",
+      ),
+      external(
+        "no-icon-zenn",
+        "2026-06-03",
+        "Zenn",
+        "https://zenn.dev/tnd/articles/no-icon",
+        null,
+      ),
+    ],
+  ),
+);
+
+// まとめた結果が design のとおりか（著者 ID → 名前・役割・記事の順）
+const expected: Record<string, string> = {
+  mixed:
+    "新しい名前／新しい役割／mixed-zenn, mixed-new, mixed-qiita, mixed-old, mixed-other",
+  norole: "役割なし／／norole-new, norole-old",
+  long: `${longName}／データサイエンスチームリーダー・ハッカソン運営担当／long`,
+  one: "記事1本／メンバー／authors",
+};
+const actual = Object.fromEntries(
+  authors.map((author) => [
+    author.id,
+    `${author.name}／${author.role}／${author.posts.map((post) => post.id).join(", ")}`,
+  ]),
+);
+const mismatched = [
+  ...new Set([...Object.keys(expected), ...Object.keys(actual)]),
+].filter((id) => expected[id] !== actual[id]);
+
+const author =
+  authors.find(({ id }) => id === Astro.url.searchParams.get("author")) ??
+  authors[0];
+---
+
+<Layout title="著者ページのサンプル（dev限定）" noindex={true}>
+  <div class="border-b border-yellow-300 bg-yellow-100 px-4 py-2 text-sm text-yellow-800">
+    開発時のみ表示される確認用ページです（本番ビルドには含まれません）：
+    {authors.map(({ id }) => (
+      <a
+        class="ml-3 underline"
+        href={`/dev/author-page/?author=${id}`}
+        aria-current={id === author.id ? "page" : undefined}
+      >
+        {id}
+      </a>
+    ))}
+    <p data-result={mismatched.length === 0 ? "ok" : "ng"}>
+      著者ごとのまとめ方：
+      {mismatched.length === 0
+        ? "期待どおり"
+        : `期待と違う（${mismatched.join(", ")}）`}
+    </p>
+  </div>
+
+  <AuthorView author={author} />
+</Layout>

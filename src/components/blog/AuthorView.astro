@@ -1,0 +1,125 @@
+---
+// 著者ページの中身（/blog/authors/<著者 ID>/ と /dev/author-page）。spec 010
+import NewsCard from "../NewsCard";
+import type { Author } from "../../utils/authors";
+import { formatDotDate } from "../../utils/date";
+import {
+  externalAriaLabel,
+  externalSiteBadgeClass,
+} from "../../utils/post-card";
+
+interface Props {
+  author: Author;
+}
+
+const { author } = Astro.props as Props;
+---
+
+<!-- Layout が <main> を持つので div。幅と余白は docs/design/README.md に合わせる -->
+<div class="mx-auto max-w-[1440px] px-6 pt-6 lg:px-20 lg:pt-12">
+  <!-- 一覧へ戻る導線。記事ページ（BlogArticleView）と同じ形 -->
+  <nav aria-label="パンくずリスト" class="hidden lg:block">
+    <ol class="flex flex-wrap items-center gap-2 text-[13px] text-gray-500">
+      <li class="flex items-center gap-2">
+        <a href="/" class="hover:text-gray-900 hover:underline">
+          ホーム
+        </a>
+        <span aria-hidden="true">/</span>
+      </li>
+      <li class="flex items-center gap-2">
+        <a href="/blog/" class="hover:text-gray-900 hover:underline">
+          テックブログ
+        </a>
+        <span aria-hidden="true">/</span>
+      </li>
+      <li aria-current="page" class="min-w-0 wrap-anywhere text-gray-700">
+        {author.name}
+      </li>
+    </ol>
+  </nav>
+  <a
+    href="/blog/"
+    class="-ml-1 inline-flex min-h-[44px] items-center gap-1 px-1 text-[13px] text-gray-500 hover:text-gray-900 lg:hidden"
+  >
+    <svg
+      class="h-3.5 w-3.5"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+    >
+      <path d="M15 18l-6-6 6-6"></path>
+    </svg>
+    テックブログ
+  </a>
+
+  <!-- ページの見出し（docs/design/README.md「ページの見出し」）。上に導線があるので、上の余白は小さくする -->
+  <div class="grid grid-cols-1 gap-5 pt-6 lg:pt-10 custom-md:grid-cols-[minmax(0,1fr)_480px] custom-md:items-end custom-md:gap-16">
+    <div class="min-w-0">
+      <p class="text-[11px] font-medium leading-relaxed tracking-[0.2em] text-gray-500 lg:text-sm lg:leading-5 lg:tracking-[0.22em]">
+        TOKYO UNIVERSITY OF SCIENCE /
+        <span class="whitespace-nowrap">NODA CAMPUS</span>
+      </p>
+      <p
+        aria-hidden="true"
+        class="mt-3.5 font-['Rubik_Doodle_Shadow'] text-[42px] leading-none text-blue-500 md:text-[64px] lg:mt-5 lg:text-[72px] custom-md:text-[92px]"
+      >
+        ARTICLES
+      </p>
+      <div class="mt-4 flex items-center gap-4 lg:mt-6">
+        <img
+          src={author.image}
+          alt=""
+          width="64"
+          height="64"
+          class="h-16 w-16 shrink-0 rounded-full object-cover"
+        />
+        <div class="min-w-0">
+          <!-- 「の記事」の途中では改行しない。長い名前だけ、はみ出す前に折り返す -->
+          <h1 class="wrap-anywhere break-keep text-[22px] font-bold tracking-[0.04em] text-gray-900 lg:text-[30px]">
+            {`${author.name}の記事`}
+          </h1>
+          <p class="mt-1 text-sm text-gray-500">
+            {author.role && `${author.role}・`}記事 {author.posts.length}本
+          </p>
+        </div>
+      </div>
+    </div>
+    <p class="max-w-[560px] text-[15px] leading-[1.9] text-gray-600 lg:text-lg lg:leading-loose custom-md:max-w-none">
+      TND のテックブログに載っている記事を、新しい順に並べています。
+    </p>
+  </div>
+
+  <div class="pt-12 lg:pt-24">
+    <!-- カードの並べ方はブログ一覧（/blog）と同じ。名前・役割は、ページの上部とそろえる -->
+    <section
+      aria-label="記事"
+      class="grid grid-cols-1 gap-6 border-t border-gray-200 pt-8 md:grid-cols-2 lg:pt-[52px] custom-md:grid-cols-3"
+    >
+      {author.posts.map((post) => (
+        <NewsCard
+          image={post.image}
+          title={post.title}
+          description={post.description}
+          author={author.name}
+          role={author.role}
+          authorImage={author.image}
+          date={formatDotDate(post.publishedAt)}
+          url={post.url}
+          external={
+            post.external
+              ? {
+                  label: post.external.label,
+                  badgeClass: externalSiteBadgeClass(post.external.site),
+                }
+              : undefined
+          }
+          ariaLabel={externalAriaLabel(post)}
+        />
+      ))}
+    </section>
+  </div>
+</div>
