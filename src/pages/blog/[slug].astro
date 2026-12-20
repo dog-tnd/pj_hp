@@ -8,7 +8,7 @@ import {
   type BlogPost,
 } from "../../lib/microcms";
 import { formatDotDate } from "../../utils/date";
-import { blogPostPath, canonicalUrl } from "../../utils/url";
+import { authorPagePath, blogPostPath, canonicalUrl } from "../../utils/url";
 import { buildMetaDescription } from "../../utils/meta-description";
 
 // 記事データの取得（microCMS から公開済み記事を全件取得、publishedAt 降順）
@@ -78,6 +78,11 @@ const { post, prevPost, nextPost, relatedPosts } = Astro.props as Props;
 // 現在のURLを取得（canonical / 構造化データ用）
 const canonicalURL = canonicalUrl(blogPostPath(post.id), Astro.site);
 
+// 著者ページのパス。筆者アイコンのコンテンツ ID を著者 ID に使う（spec 010）
+const authorHref = post.authorImage
+  ? authorPagePath(post.authorImage.id)
+  : undefined;
+
 // 構造化データの画像は絶対URLである必要がある。
 // microCMS の画像は既に絶対URL、フォールバック画像は相対パスなのでここで揃える
 const toAbsoluteUrl = (url: string) => new URL(url, Astro.site).href;
@@ -117,6 +122,7 @@ const toAbsoluteUrl = (url: string) => new URL(url, Astro.site).href;
         name: post.author,
         image: toAbsoluteUrl(getAuthorImageUrl(post)),
         jobTitle: post.role,
+        ...(authorHref && { url: canonicalUrl(authorHref, Astro.site) }),
       },
       // 詳細（ロゴなど）は Layout の Organization が持つ。参照を解決しないツールのため型と名前は残す
       publisher: {
@@ -138,5 +144,6 @@ const toAbsoluteUrl = (url: string) => new URL(url, Astro.site).href;
     prevPost={prevPost}
     nextPost={nextPost}
     relatedPosts={relatedPosts}
+    authorHref={authorHref}
   />
 </Layout>

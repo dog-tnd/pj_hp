@@ -9,7 +9,7 @@
 - [x] 3. `PostCardItem` に著者 ID を足し、記事を著者ごとにまとめる関数と、著者ページのパスを作る関数を作る（まだどこからも呼ばない）
 - [x] 4. 著者ページの中身の部品と `/dev/author-page`（固定のデータ）を作る。デザインシステムの「適用状況」と、パンくずが入るときの余白を書き足す
 - [x] 5. `/blog/authors/[id]` を作る（`<title>`・description・canonical・構造化データ）
-- [ ] 6. 記事ページの著者の2か所をリンクにし、`BlogPosting` の `author` に `url` を足す。`/dev/blog-article` を合わせる
+- [x] 6. 記事ページの著者の2か所をリンクにし、`BlogPosting` の `author` に `url` を足す。`/dev/blog-article` を合わせる
 - [ ] 7. README に著者ページの仕組みと運用（筆者アイコンの差し替え方など）を書く
 - [ ] 検証: `pnpm run build` がエラー0
 - [ ] 検証: `/` と `/blog` の `dist` の HTML が変わっていないこと
