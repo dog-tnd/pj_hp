@@ -19,6 +19,11 @@ export function blogPostPath(id: string): string {
   return `/blog/${id}/`;
 }
 
+/** 著者ページのパス。id は筆者アイコン（author_image）のコンテンツ ID（spec 010） */
+export function authorPagePath(id: string): string {
+  return `/blog/authors/${id}/`;
+}
+
 /**
  * canonical・og:url・構造化データ・共有用の絶対 URL。
  * 自サイトのパスか絶対 URL を受け取り、末尾を `/` にして、クエリとフラグメントを落とす

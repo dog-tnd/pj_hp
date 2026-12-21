@@ -21,9 +21,14 @@ interface Props {
     image: string;
     date: string;
   }>;
+  // 著者ページのパス。渡したときだけ、著者の表示をリンクにする（spec 010）
+  authorHref?: string;
 }
 
-const { post, prevPost, nextPost, relatedPosts } = Astro.props as Props;
+const { post, prevPost, nextPost, relatedPosts, authorHref } =
+  Astro.props as Props;
+
+const AuthorTag = authorHref ? "a" : "div";
 
 // 公開日（YYYY.MM.DD 形式）。microCMS の publishedAt を表示に使う
 const publishedDate = formatDotDate(post.publishedAt);
@@ -129,7 +134,14 @@ const hasToc = toc.items.length >= 2;
     )}
 
     <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-gray-200 pt-5 lg:mt-8 lg:pt-6">
-      <div class="flex items-center gap-3">
+      <!-- リンクのときは、見た目の位置を変えずに押せる高さを 44px 以上に広げる（余白を負のマージンで打ち消す） -->
+      <AuthorTag
+        href={authorHref}
+        class:list={[
+          "flex items-center gap-3",
+          authorHref && "group -my-0.5 py-0.5",
+        ]}
+      >
         <img
           src={getAuthorImageUrl(post)}
           alt=""
@@ -138,12 +150,17 @@ const hasToc = toc.items.length >= 2;
           class="h-10 w-10 rounded-full object-cover lg:h-11 lg:w-11"
         />
         <p class="text-sm font-bold text-gray-900 lg:text-[15px] lg:leading-5">
-          {post.author}
+          {authorHref ? (
+            <span class="group-hover:underline">{post.author}</span>
+          ) : (
+            post.author
+          )}
           <span class="ml-1 text-xs font-normal text-gray-500 lg:text-[13px] lg:leading-4">
             {post.role}
           </span>
+          {authorHref && <span class="sr-only">（この著者の記事一覧へ）</span>}
         </p>
-      </div>
+      </AuthorTag>
       <span
         class="hidden h-8 w-px bg-gray-200 sm:block"
         aria-hidden="true"
@@ -253,7 +270,13 @@ const hasToc = toc.items.length >= 2;
       </div>
 
       <!-- 書いた人 -->
-      <div class="mt-10 flex items-center gap-5 rounded-2xl bg-gray-50 p-5 md:p-7">
+      <AuthorTag
+        href={authorHref}
+        class:list={[
+          "mt-10 flex items-center gap-5 rounded-2xl bg-gray-50 p-5 md:p-7",
+          authorHref && "group",
+        ]}
+      >
         <img
           src={getAuthorImageUrl(post)}
           alt=""
@@ -265,12 +288,18 @@ const hasToc = toc.items.length >= 2;
           <p class="font-['Inter'] text-xs tracking-[0.08em] text-gray-500">
             WRITTEN BY
           </p>
-          <p class="text-base font-bold text-gray-900 md:text-lg">
+          <p
+            class:list={[
+              "text-base font-bold text-gray-900 md:text-lg",
+              authorHref && "group-hover:underline",
+            ]}
+          >
             {post.author}
           </p>
           <p class="text-sm text-gray-600">{post.role}</p>
+          {authorHref && <span class="sr-only">（この著者の記事一覧へ）</span>}
         </div>
-      </div>
+      </AuthorTag>
 
       <!-- 前後の記事。無い側は一覧へのリンクにする -->
       <nav

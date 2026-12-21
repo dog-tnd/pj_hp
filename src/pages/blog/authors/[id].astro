@@ -1,0 +1,51 @@
+---
+// 著者ページ（その人が書いた記事の一覧）。入口は記事ページの著者のアイコン・名前だけ。spec 010
+import Layout from "../../../layouts/Layout.astro";
+import AuthorView from "../../../components/blog/AuthorView.astro";
+import { getPostCardItems } from "../../../lib/post-cards";
+import { groupPostsByAuthor, type Author } from "../../../utils/authors";
+import { authorPagePath, canonicalUrl } from "../../../utils/url";
+
+export async function getStaticPaths() {
+  const authors = groupPostsByAuthor(await getPostCardItems());
+  return authors.map((author) => ({
+    params: { id: author.id },
+    props: { author },
+  }));
+}
+
+interface Props {
+  author: Author;
+}
+
+const { author } = Astro.props as Props;
+
+const canonicalURL = canonicalUrl(authorPagePath(author.id), Astro.site);
+---
+
+<Layout
+  title={`${author.name}の記事 | TND - 東京理科大学プログラミングサークル`}
+  description={`TND のテックブログに載っている、${author.name}の記事の一覧です。`}
+  canonicalURL={canonicalURL}
+>
+  <script
+    type="application/ld+json"
+    slot="head"
+    is:inline
+    set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "ProfilePage",
+      url: canonicalURL,
+      mainEntity: {
+        "@type": "Person",
+        name: author.name,
+        // フォールバック画像は相対パスなので、絶対 URL にそろえる
+        image: new URL(author.image, Astro.site).href,
+        ...(author.role && { jobTitle: author.role }),
+        url: canonicalURL,
+      },
+      // 名前に "</script>" が含まれても script タグを脱出できないよう < をエスケープ
+    }).replace(/</g, "\\u003c")}
+  ></script>
+  <AuthorView author={author} />
+</Layout>
