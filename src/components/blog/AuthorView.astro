@@ -1,6 +1,7 @@
 ---
 // 著者ページの中身（/blog/authors/<著者 ID>/ と /dev/author-page）。spec 010
 import NewsCard from "../NewsCard";
+import ExternalMark from "./ExternalMark.astro";
 import type { Author } from "../../utils/authors";
 import { formatDotDate } from "../../utils/date";
 import {
@@ -15,7 +16,8 @@ interface Props {
 const { author } = Astro.props as Props;
 ---
 
-<!-- Layout が <main> を持つので div。幅と余白は docs/design/README.md に合わせる -->
+<!-- Layout が <main> を持つので div。幅と余白は docs/design/README.md に合わせる。
+     md 未満（スマホ）はアイコンと名前＋行の一覧、md 以上はページの見出し＋カード（spec 010 D13・D15） -->
 <div class="mx-auto max-w-[1440px] px-6 pt-6 lg:px-20 lg:pt-12">
   <!-- 一覧へ戻る導線。記事ページ（BlogArticleView）と同じ形 -->
   <nav aria-label="パンくずリスト" class="hidden lg:block">
@@ -57,47 +59,108 @@ const { author } = Astro.props as Props;
   </a>
 
   <!-- ページの見出し（docs/design/README.md「ページの見出し」）。上に導線があるので、上の余白は小さくする -->
-  <div class="grid grid-cols-1 gap-5 pt-6 lg:pt-10 custom-md:grid-cols-[minmax(0,1fr)_480px] custom-md:items-end custom-md:gap-16">
+  <div class="grid grid-cols-1 gap-5 pt-8 md:pt-6 lg:pt-10 custom-md:grid-cols-[minmax(0,1fr)_480px] custom-md:items-end custom-md:gap-16">
     <div class="min-w-0">
-      <p class="text-[11px] font-medium leading-relaxed tracking-[0.2em] text-gray-500 lg:text-sm lg:leading-5 lg:tracking-[0.22em]">
+      <p class="hidden text-[11px] font-medium leading-relaxed tracking-[0.2em] text-gray-500 md:block lg:text-sm lg:leading-5 lg:tracking-[0.22em]">
         TOKYO UNIVERSITY OF SCIENCE /
         <span class="whitespace-nowrap">NODA CAMPUS</span>
       </p>
       <p
         aria-hidden="true"
-        class="mt-3.5 font-['Rubik_Doodle_Shadow'] text-[42px] leading-none text-blue-500 md:text-[64px] lg:mt-5 lg:text-[72px] custom-md:text-[92px]"
+        class="mt-3.5 hidden font-['Rubik_Doodle_Shadow'] text-[64px] leading-none text-blue-500 md:block lg:mt-5 lg:text-[72px] custom-md:text-[92px]"
       >
         ARTICLES
       </p>
-      <div class="mt-4 flex items-center gap-4 lg:mt-6">
+      <div class="flex items-center gap-5 md:mt-4 md:gap-4 lg:mt-6">
         <img
           src={author.image}
           alt=""
-          width="64"
-          height="64"
-          class="h-16 w-16 shrink-0 rounded-full object-cover"
+          width="80"
+          height="80"
+          class="h-20 w-20 shrink-0 rounded-full object-cover md:h-16 md:w-16"
         />
         <div class="min-w-0">
-          <!-- 「の記事」の途中では改行しない。長い名前だけ、はみ出す前に折り返す -->
-          <h1 class="wrap-anywhere break-keep text-[22px] font-bold tracking-[0.04em] text-gray-900 lg:text-[30px]">
-            {`${author.name}の記事`}
+          <p
+            aria-hidden="true"
+            class="font-['Inter'] text-xs font-medium tracking-[0.16em] text-gray-500 md:hidden"
+          >
+            AUTHOR
+          </p>
+          <!-- 名前と「の記事」の間に空白が入らないよう、配列で続けて書く。「の記事」の途中では改行しない。長い名前だけ、はみ出す前に折り返す -->
+          <h1 class="mt-1 wrap-anywhere break-keep text-[26px] font-bold tracking-[0.04em] text-gray-900 md:mt-0 md:text-[22px] lg:text-[30px]">
+            {[author.name, <span class="hidden md:inline">の記事</span>]}
           </h1>
-          <p class="mt-1 text-sm text-gray-500">
+          {author.role && (
+            <p class="mt-1.5 text-[15px] text-gray-600 md:hidden">
+              {author.role}
+            </p>
+          )}
+          <p class="mt-2.5 text-[13px] text-gray-500 md:hidden">
+            TND のテックブログに書いた記事
+            <span class="font-['Inter'] font-semibold text-gray-900">
+              {author.posts.length}
+            </span>
+            本
+          </p>
+          <p class="mt-1 hidden text-sm text-gray-500 md:block">
             {author.role && `${author.role}・`}記事 {author.posts.length}本
           </p>
         </div>
       </div>
     </div>
-    <p class="max-w-[560px] text-[15px] leading-[1.9] text-gray-600 lg:text-lg lg:leading-loose custom-md:max-w-none">
+    <p class="hidden max-w-[560px] text-[15px] leading-[1.9] text-gray-600 md:block lg:text-lg lg:leading-loose custom-md:max-w-none">
       TND のテックブログに載っている記事を、新しい順に並べています。
     </p>
   </div>
 
-  <div class="pt-12 lg:pt-24">
+  <!-- 記事の並び（スマホ）。画像はカードと同じ URL なので、読み込みは増えない -->
+  <section aria-labelledby="author-posts-heading" class="pt-10 md:hidden">
+    <h2 id="author-posts-heading" class="mb-2 text-[19px] font-bold">
+      書いた記事
+    </h2>
+    <ul>
+      {author.posts.map((post) => (
+        <li class="border-b border-gray-200">
+          <a
+            href={post.url}
+            target={post.external ? "_blank" : undefined}
+            rel={post.external ? "noopener" : undefined}
+            aria-label={externalAriaLabel(post)}
+            class="group grid grid-cols-[112px_minmax(0,1fr)] items-start gap-4 py-5"
+          >
+            <img
+              src={post.image}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              class="aspect-video w-full rounded-lg bg-gray-100 object-cover"
+            />
+            <div class="min-w-0">
+              <p class="flex flex-wrap items-center font-['Inter'] text-xs text-gray-500">
+                {formatDotDate(post.publishedAt)}
+                {post.external && (
+                  <ExternalMark label={post.external.label} variant="inline" />
+                )}
+              </p>
+              <h3 class="mt-1.5 wrap-anywhere text-base font-bold leading-[1.6] text-gray-900 group-hover:text-blue-700 group-hover:underline">
+                {post.title}
+              </h3>
+              <p class="mt-1.5 line-clamp-2 text-sm leading-[1.7] text-gray-600">
+                {post.description}
+              </p>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- 記事の並び（md 以上） -->
+  <div class="hidden pt-12 md:block lg:pt-24">
     <!-- カードの並べ方はブログ一覧（/blog）と同じ。名前・役割は、ページの上部とそろえる -->
     <section
       aria-label="記事"
-      class="grid grid-cols-1 gap-6 border-t border-gray-200 pt-8 md:grid-cols-2 lg:pt-[52px] custom-md:grid-cols-3"
+      class="grid grid-cols-2 gap-6 border-t border-gray-200 pt-8 lg:pt-[52px] custom-md:grid-cols-3"
     >
       {author.posts.map((post) => (
         <NewsCard
